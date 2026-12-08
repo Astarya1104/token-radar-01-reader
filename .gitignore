@@ -10,5 +10,3 @@ report.txt
 # A verification run by-product is not source.
 verif/
 
-# vendor/ is make.fun's own library, copied not written (the kit says so).
-vendor/
