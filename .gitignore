@@ -6,3 +6,6 @@ output/
 
 # The run report is a by-product of a run, printed to the terminal and never a source file.
 report.txt
+
+# A verification run by-product is not source.
+verif/
