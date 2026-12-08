@@ -1,0 +1,8 @@
+# The sealed snapshot is the grader's input, never ours to commit.
+input/snapshot.json
+
+# Everything the model writes. Two runs must be byte-identical, so nothing here is source.
+output/
+
+# The run report is a by-product of a run, printed to the terminal and never a source file.
+report.txt

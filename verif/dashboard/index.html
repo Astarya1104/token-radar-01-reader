@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token launch radar — rank ranges, peer odds, farm economics, and the cost of being wrong</title>
+<link rel="stylesheet" href="z-app.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>Token launch radar</h1>
+  <p class="standfirst">178 tokenless protocols out of the snapshot's 758, ranked by the launch
+  value their own size implies — with the rank range each one really has, the peer odds it reaches a token at all,
+  and the farm economics that say whether acting on it pays for the gas.</p>
+  <div class="meta">
+    <span><b>Snapshot</b> 2026-11-14</span>
+    <span><b>Source</b> DefiLlama https://api.llama.fi/protocols, fetched 2026-11-14T01:18:33.201Z</span>
+    <span><b>Protocols</b> 758</span>
+    <span><b>Ranked</b> 178</span>
+    <span><b>Watchlist</b> 40</span>
+    <span><b>Model</b> radar-5/rank-range</span>
+    <span><b>No network, no clock</b> two runs write the same bytes</span>
+  </div>
+</header>
+
+<main>
+<section class="panel" id="headline">
+  <h2>The headline</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="n">0 / 178</div><div class="l">rows whose rank range clears the row above</div></div>
+    <div class="kpi"><div class="n">6 / 16</div><div class="l">decade-band boundaries the resamples settle</div></div>
+    <div class="kpi"><div class="n">3</div><div class="l">rows the radar says do NOT farm</div></div>
+    <div class="kpi"><div class="n">175</div><div class="l">rows whose farm plan pays for its gas</div></div>
+    <div class="kpi"><div class="n">0.690</div><div class="l">peer-odds AUC, held-out Design A</div></div>
+    <div class="kpi"><div class="n">0.562</div><div class="l">peer-odds AUC, held-out Design B</div></div>
+    <div class="kpi"><div class="n">0.655–0.725</div><div class="l">bootstrap 90% interval on the AUC</div></div>
+    <div class="kpi"><div class="n">400</div><div class="l">bootstrap resamples behind every rank range</div></div>
+  </div>
+  <p class="lede"><b>Read the ranges, not the ranks.</b> 4 rows have a range that reaches rank 1, so the very top is a set, not a single name. No row&#39;s interval clears every rival&#39;s range, so not even the top place is settled on its own. Below that head, 0 of 178 rows (0%) hold a range that clears the row above them, and the median range is 65 places wide: adjacent rows on this snapshot are near-ties, and their exact order is a coin flip. Read each row&#39;s range, not its rank.</p>
+  <p class="lede">On the farm economics the board is blunt: <b>3 of 178 rows are marked
+  &ldquo;do not farm&rdquo;</b> and 175 clear their own gas. The ones that do not are the largest protocols — the
+  implied token pool is split over tens of thousands of qualifying accounts, so a single test position is too small a
+  slice to pay for $8–18 of gas. The value in this radar is in being <i>early and small</i>, which is exactly what a
+  rank range and a costed plan are for.</p>
+</section>
+<section class="panel" id="ordering">
+  <h2>The resolved ordering</h2>
+  <p class="hint">Each row's rank is a point estimate; each row also carries a 5th–95th percentile rank range from
+  400 bootstrap resamples of the snapshot with the fitted line's own prediction error re-drawn each time
+  (log10 perturbation 0.0804). A row is <b>resolved above</b> only when its whole range sits below the whole range
+  of the row above it. The strict pairwise count is honest, and it is small for a reason stated below.</p>
+  <table class="tbl">
+    <thead><tr><th>measure</th><th class="num">value</th><th>what it means</th></tr></thead>
+    <tbody>
+      <tr><td>rows on the board</td><td class="num">178</td><td>tokenless protocols the radar ranks</td></tr>
+      <tr><td>resolved above the row above</td><td class="num">0 (0.0%)</td><td>strict pairwise test: the row's whole range clears the whole range above it</td></tr>
+      <tr><td>median range width</td><td class="num">65 places</td><td>how far a typical row's rank can move under resampling</td></tr>
+      <tr><td>rows whose range reaches rank 1</td><td class="num">4</td><td>the crowded head: how many rows can still claim the top place</td></tr>
+      <tr><td>places the head is settled to</td><td class="num">0</td><td>the highest rank every rival's range clears</td></tr>
+      <tr><td>decade-band boundaries settled</td><td class="num">6 of 16</td><td>the coarser claim the same resamples do support: boundaries between whole decades of implied value</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Why the strict count is near zero, stated plainly.</b> Implied value is a smooth, monotone function of
+  TVL — the fitted exponent is 0.5223 — so the board's order is the TVL order. Adjacent rows differ by
+  the small TVL gaps that separate two protocols of nearly the same size, and those gaps are inside the fit's own
+  prediction error. A pairwise interval therefore almost never separates a row from its neighbour, and saying so is
+  the honest reading: the board's <i>shape</i> is real, its <i>exact adjacent order</i> is not. 6 of 16 boundaries between the 17 decade bands of implied value are settled at the 95% level over 400 resamples. The
+  band boundaries are the level at which the ordering is a fact rather than a coin flip.</p>
+</section>
+<section class="panel wide" id="board">
+  <h2>The board — 178 tokenless protocols, ranked</h2>
+  <p class="hint">Rank 1 carries the highest implied launch value. <b>range</b> = 5th–95th percentile rank range from
+  400 bootstrap resamples (<b>*</b> = clears the row above). <b>odds</b> = fitted chance a token reaches this
+  protocol. <b>grant</b> = expected airdrop value; <b>net&nbsp;$/h</b> = grant at those odds, less gas, over the plan's hours;
+  <b>b/e</b> = token probability the plan needs to cover its gas. <b>gas</b> is $8 / $12 / $18 by TVL band
+  (&lt;$100m / &lt;$1bn / &ge;$1bn). <b>verdict</b> is the row's own call.</p>
+  <table class="tbl board">
+    <thead>
+      <tr><th>#</th><th>protocol</th><th>chain</th><th>TVL&nbsp;$</th><th>implied&nbsp;$</th><th>range</th><th>odds</th><th>grant&nbsp;$</th><th>net&nbsp;$/h</th><th>b/e</th><th>verdict</th></tr>
+    </thead>
+    <tbody>
+<tr class="dnf"><td>1</td><td>Steakhouse Financial</td><td>Base</td><td>$2.75bn</td><td>$90.1m</td><td>1&ndash;4</td><td>0.48</td><td>26.38</td><td class="neg">-2.9</td><td>68%</td><td>do not farm</td></tr>
+<tr class="dnf"><td>2</td><td>Gauntlet</td><td>Base</td><td>$1.58bn</td><td>$67.4m</td><td>1&ndash;6</td><td>0.48</td><td>34.42</td><td class="neg">-0.8</td><td>52%</td><td>do not farm</td></tr>
+<tr class="dnf"><td>3</td><td>Veda</td><td>Ink</td><td>$1.56bn</td><td>$67.1m</td><td>1&ndash;6</td><td>0.52</td><td>34.57</td><td class="neg">-0.1</td><td>52%</td><td>do not farm</td></tr>
+<tr><td>4</td><td>USDD</td><td>Tron</td><td>$1.06bn</td><td>$54.6m</td><td>1&ndash;8</td><td>0.51</td><td>41.70</td><td class="pos">1.8</td><td>43%</td><td>farm</td></tr>
+<tr><td>5</td><td>Nonce Capital</td><td>Ethereum</td><td>$513.8m</td><td>$37.5m</td><td>3&ndash;12</td><td>0.30</td><td>58.68</td><td class="pos">2.1</td><td>20%</td><td>farm</td></tr>
+<tr><td>6</td><td>Upshift</td><td>Ethereum</td><td>$499.1m</td><td>$36.9m</td><td>3&ndash;11</td><td>0.55</td><td>59.50</td><td class="pos">11.3</td><td>20%</td><td>farm</td></tr>
+<tr><td>7</td><td>Bittensor dTAO</td><td>Bittensor</td><td>$376.0m</td><td>$31.9m</td><td>4&ndash;17</td><td>0.30</td><td>68.12</td><td class="pos">3.4</td><td>18%</td><td>farm</td></tr>
+<tr><td>8</td><td>OnRe</td><td>Solana</td><td>$308.9m</td><td>$28.7m</td><td>4&ndash;21</td><td>0.46</td><td>74.83</td><td class="pos">12.3</td><td>16%</td><td>farm</td></tr>
+<tr><td>9</td><td>RockawayX</td><td>Ethereum</td><td>$292.5m</td><td>$27.9m</td><td>5&ndash;22</td><td>0.36</td><td>76.80</td><td class="pos">7.3</td><td>16%</td><td>farm</td></tr>
+<tr><td>10</td><td>Symbiotic</td><td>Ethereum</td><td>$253.9m</td><td>$26.0m</td><td>5&ndash;23</td><td>0.62</td><td>82.17</td><td class="pos">21.2</td><td>15%</td><td>farm</td></tr>
+<tr><td>11</td><td>OpenTrade</td><td>Avalanche</td><td>$241.5m</td><td>$25.3m</td><td>6&ndash;25</td><td>0.55</td><td>84.16</td><td class="pos">18.6</td><td>14%</td><td>farm</td></tr>
+<tr><td>12</td><td>Hyperithm</td><td>Monad</td><td>$221.6m</td><td>$24.2m</td><td>7&ndash;27</td><td>0.48</td><td>87.68</td><td class="pos">16.6</td><td>14%</td><td>farm</td></tr>
+<tr><td>13</td><td>Lightning Network</td><td>Bitcoin</td><td>$217.9m</td><td>$24.0m</td><td>6&ndash;26</td><td>0.54</td><td>88.41</td><td class="pos">19.3</td><td>14%</td><td>farm</td></tr>
+<tr><td>14</td><td>Plume Vaults</td><td>Ethereum</td><td>$211.5m</td><td>$23.6m</td><td>6&ndash;28</td><td>0.56</td><td>89.66</td><td class="pos">21.1</td><td>13%</td><td>farm</td></tr>
+<tr><td>15</td><td>K3 Capital</td><td>Monad</td><td>$207.7m</td><td>$23.4m</td><td>7&ndash;27</td><td>0.48</td><td>90.44</td><td class="pos">17.3</td><td>13%</td><td>farm</td></tr>
+<tr><td>16</td><td>Hive Protocol</td><td>BSquared</td><td>$198.8m</td><td>$22.8m</td><td>7&ndash;30</td><td>0.63</td><td>92.36</td><td class="pos">25.4</td><td>13%</td><td>farm</td></tr>
+<tr><td>17</td><td>R25</td><td>Pharos</td><td>$198.2m</td><td>$22.8m</td><td>6&ndash;27</td><td>0.35</td><td>92.50</td><td class="pos">9.3</td><td>13%</td><td>farm</td></tr>
+<tr><td>18</td><td>b14g</td><td>Bitcoin</td><td>$173.9m</td><td>$21.3m</td><td>8&ndash;30</td><td>0.54</td><td>98.45</td><td class="pos">22.6</td><td>12%</td><td>farm</td></tr>
+<tr><td>19</td><td>Clearstar</td><td>Flare</td><td>$161.8m</td><td>$20.5m</td><td>9&ndash;33</td><td>0.48</td><td>101.91</td><td class="pos">20.3</td><td>12%</td><td>farm</td></tr>
+<tr><td>20</td><td>Saturn</td><td>Ethereum</td><td>$154.3m</td><td>$20.0m</td><td>11&ndash;33</td><td>0.36</td><td>104.24</td><td class="pos">11.6</td><td>12%</td><td>farm</td></tr>
+<tr><td>21</td><td>Lagoon</td><td>Ethereum</td><td>$151.3m</td><td>$19.8m</td><td>10&ndash;34</td><td>0.54</td><td>105.24</td><td class="pos">24.6</td><td>11%</td><td>farm</td></tr>
+<tr><td>22</td><td>Curvance</td><td>Monad</td><td>$136.3m</td><td>$18.8m</td><td>10&ndash;36</td><td>0.41</td><td>110.60</td><td class="pos">15.2</td><td>11%</td><td>farm</td></tr>
+<tr><td>23</td><td>Galaxy Curation</td><td>Arc</td><td>$130.0m</td><td>$18.3m</td><td>12&ndash;38</td><td>0.34</td><td>113.14</td><td class="pos">10.6</td><td>11%</td><td>farm</td></tr>
+<tr><td>24</td><td>Tydro</td><td>Ink</td><td>$111.3m</td><td>$16.9m</td><td>12&ndash;40</td><td>0.42</td><td>121.84</td><td class="pos">21.6</td><td>10%</td><td>farm</td></tr>
+<tr><td>25</td><td>Valos</td><td>Monad</td><td>$106.3m</td><td>$16.5m</td><td>16&ndash;42</td><td>0.32</td><td>124.55</td><td class="pos">11.1</td><td>10%</td><td>farm</td></tr>
+<tr><td>26</td><td>Armitage by Wintermute</td><td>Ethereum</td><td>$103.5m</td><td>$16.2m</td><td>15&ndash;41</td><td>0.34</td><td>126.17</td><td class="pos">12.4</td><td>10%</td><td>farm</td></tr>
+<tr><td>27</td><td>Lofty</td><td>Algorand</td><td>$101.1m</td><td>$16.0m</td><td>15&ndash;45</td><td>0.83</td><td>127.55</td><td class="pos">51.1</td><td>9%</td><td>farm</td></tr>
+<tr><td>28</td><td>Doppler Finance</td><td>Ripple</td><td>$93.3m</td><td>$15.4m</td><td>18&ndash;47</td><td>0.52</td><td>132.22</td><td class="pos">33.2</td><td>6%</td><td>farm</td></tr>
+<tr><td>29</td><td>Ember</td><td>Ethereum</td><td>$90.0m</td><td>$15.1m</td><td>16&ndash;45</td><td>0.43</td><td>134.51</td><td class="pos">27.6</td><td>6%</td><td>farm</td></tr>
+<tr><td>30</td><td>Keyrock</td><td>Arc</td><td>$83.1m</td><td>$14.5m</td><td>17&ndash;50</td><td>0.30</td><td>139.77</td><td class="pos">13.8</td><td>6%</td><td>farm</td></tr>
+<tr><td>31</td><td>Noble</td><td>Noble</td><td>$83.0m</td><td>$14.5m</td><td>18&ndash;49</td><td>0.54</td><td>139.81</td><td class="pos">36.6</td><td>6%</td><td>farm</td></tr>
+<tr><td>32</td><td>Tori Finance</td><td>Ethereum</td><td>$77.4m</td><td>$14.0m</td><td>18&ndash;49</td><td>0.33</td><td>144.58</td><td class="pos">15.8</td><td>6%</td><td>farm</td></tr>
+<tr><td>33</td><td>infiniFi</td><td>Ethereum</td><td>$70.7m</td><td>$13.3m</td><td>20&ndash;57</td><td>0.48</td><td>150.95</td><td class="pos">35.1</td><td>5%</td><td>farm</td></tr>
+<tr><td>34</td><td>Axis</td><td>Ethereum</td><td>$70.1m</td><td>$13.3m</td><td>20&ndash;56</td><td>0.31</td><td>151.56</td><td class="pos">15.5</td><td>5%</td><td>farm</td></tr>
+<tr><td>35</td><td>Reti Pooling</td><td>Algorand</td><td>$65.3m</td><td>$12.8m</td><td>22&ndash;58</td><td>0.53</td><td>156.86</td><td class="pos">40.9</td><td>5%</td><td>farm</td></tr>
+<tr><td>36</td><td>Gami Labs</td><td>Stellar</td><td>$63.1m</td><td>$12.5m</td><td>23&ndash;58</td><td>0.34</td><td>159.42</td><td class="pos">18.4</td><td>5%</td><td>farm</td></tr>
+<tr><td>37</td><td>Yuzu Money</td><td>Plasma</td><td>$57.3m</td><td>$11.9m</td><td>25&ndash;62</td><td>0.41</td><td>166.87</td><td class="pos">33.2</td><td>5%</td><td>farm</td></tr>
+<tr><td>38</td><td>Mezo Earn</td><td>Mezo</td><td>$53.6m</td><td>$11.5m</td><td>25&ndash;70</td><td>0.34</td><td>172.26</td><td class="pos">23.6</td><td>5%</td><td>farm</td></tr>
+<tr><td>39</td><td>Tulipa Capital</td><td>Ethereum</td><td>$52.4m</td><td>$11.4m</td><td>25&ndash;67</td><td>0.48</td><td>174.21</td><td class="pos">41.5</td><td>5%</td><td>farm</td></tr>
+<tr><td>40</td><td>Firelight</td><td>Flare</td><td>$51.3m</td><td>$11.3m</td><td>25&ndash;71</td><td>0.40</td><td>176.00</td><td class="pos">28.9</td><td>5%</td><td>farm</td></tr>
+<tr><td>41</td><td>Current</td><td>Sui</td><td>$49.6m</td><td>$11.1m</td><td>26&ndash;72</td><td>0.36</td><td>178.75</td><td class="pos">25.9</td><td>5%</td><td>farm</td></tr>
+<tr><td>42</td><td>Project 0</td><td>Solana</td><td>$48.9m</td><td>$11.0m</td><td>27&ndash;71</td><td>0.40</td><td>180.14</td><td class="pos">29.2</td><td>4%</td><td>farm</td></tr>
+<tr><td>43</td><td>Arrakis Modular</td><td>Ethereum</td><td>$48.5m</td><td>$10.9m</td><td>27&ndash;73</td><td>0.57</td><td>180.81</td><td class="pos">51.5</td><td>4%</td><td>farm</td></tr>
+<tr><td>44</td><td>Shift DeFi</td><td>Ethereum</td><td>$47.6m</td><td>$10.8m</td><td>27&ndash;73</td><td>0.30</td><td>182.38</td><td class="pos">18.3</td><td>4%</td><td>farm</td></tr>
+<tr><td>45</td><td>Re7 Labs</td><td>World Chain</td><td>$46.9m</td><td>$10.7m</td><td>29&ndash;76</td><td>0.48</td><td>183.74</td><td class="pos">44.0</td><td>4%</td><td>farm</td></tr>
+<tr><td>46</td><td>Vishwa</td><td>Bitcoin</td><td>$45.3m</td><td>$10.5m</td><td>29&ndash;77</td><td>0.43</td><td>186.77</td><td class="pos">39.8</td><td>4%</td><td>farm</td></tr>
+<tr><td>47</td><td>Exponent Yield Exchange</td><td>Solana</td><td>$45.2m</td><td>$10.5m</td><td>28&ndash;75</td><td>0.52</td><td>186.98</td><td class="pos">49.2</td><td>4%</td><td>farm</td></tr>
+<tr><td>48</td><td>Flux Finance</td><td>Ethereum</td><td>$43.6m</td><td>$10.3m</td><td>31&ndash;82</td><td>0.78</td><td>190.14</td><td class="pos">76.4</td><td>4%</td><td>farm</td></tr>
+<tr><td>49</td><td>3F</td><td>Ethereum</td><td>$40.4m</td><td>$9.9m</td><td>29&ndash;84</td><td>0.34</td><td>197.36</td><td class="pos">23.6</td><td>4%</td><td>farm</td></tr>
+<tr><td>50</td><td>UltraYield Curator</td><td>Ethereum</td><td>$40.4m</td><td>$9.9m</td><td>33&ndash;83</td><td>0.42</td><td>197.34</td><td class="pos">40.9</td><td>4%</td><td>farm</td></tr>
+<tr><td>51</td><td>Makina</td><td>Ethereum</td><td>$38.7m</td><td>$9.7m</td><td>33&ndash;87</td><td>0.42</td><td>201.27</td><td class="pos">41.3</td><td>4%</td><td>farm</td></tr>
+<tr><td>52</td><td>Noon</td><td>Ethereum</td><td>$38.3m</td><td>$9.7m</td><td>31&ndash;83</td><td>0.52</td><td>202.32</td><td class="pos">53.6</td><td>4%</td><td>farm</td></tr>
+<tr><td>53</td><td>Aegis YUSD</td><td>Ethereum</td><td>$34.5m</td><td>$9.1m</td><td>36&ndash;91</td><td>0.50</td><td>212.84</td><td class="pos">53.6</td><td>4%</td><td>farm</td></tr>
+<tr><td>54</td><td>Project X</td><td>Hyperliquid L1</td><td>$34.4m</td><td>$9.1m</td><td>37&ndash;93</td><td>0.46</td><td>213.10</td><td class="pos">49.1</td><td>4%</td><td>farm</td></tr>
+<tr><td>55</td><td>Plasma One</td><td>Plasma</td><td>$31.9m</td><td>$8.8m</td><td>36&ndash;101</td><td>0.54</td><td>220.77</td><td class="pos">60.3</td><td>4%</td><td>farm</td></tr>
+<tr><td>56</td><td>Felix Vaults</td><td>Hyperliquid L1</td><td>$31.9m</td><td>$8.8m</td><td>35&ndash;99</td><td>0.48</td><td>220.84</td><td class="pos">53.4</td><td>4%</td><td>farm</td></tr>
+<tr><td>57</td><td>Plasma Saving Vaults</td><td>Plasma</td><td>$31.7m</td><td>$8.8m</td><td>36&ndash;98</td><td>0.43</td><td>221.36</td><td class="pos">47.8</td><td>4%</td><td>farm</td></tr>
+<tr><td>58</td><td>Mystic Finance Lending</td><td>Flare</td><td>$30.2m</td><td>$8.5m</td><td>40&ndash;100</td><td>0.50</td><td>226.51</td><td class="pos">57.3</td><td>4%</td><td>farm</td></tr>
+<tr><td>59</td><td>Decibel</td><td>Aptos</td><td>$29.3m</td><td>$8.4m</td><td>40&ndash;109</td><td>0.37</td><td>230.09</td><td class="pos">35.8</td><td>4%</td><td>farm</td></tr>
+<tr><td>60</td><td>Hylo Protocol</td><td>Solana</td><td>$29.2m</td><td>$8.4m</td><td>42&ndash;106</td><td>0.45</td><td>230.39</td><td class="pos">52.8</td><td>4%</td><td>farm</td></tr>
+<tr><td>61</td><td>Origami Finance</td><td>Ethereum</td><td>$28.8m</td><td>$8.3m</td><td>39&ndash;102</td><td>0.63</td><td>231.69</td><td class="pos">75.2</td><td>4%</td><td>farm</td></tr>
+<tr><td>62</td><td>Y10K Capital</td><td>Ethereum</td><td>$28.3m</td><td>$8.3m</td><td>41&ndash;109</td><td>0.32</td><td>233.65</td><td class="pos">26.9</td><td>3%</td><td>farm</td></tr>
+<tr><td>63</td><td>Drakewell</td><td>Arbitrum</td><td>$28.2m</td><td>$8.2m</td><td>42&ndash;111</td><td>0.29</td><td>234.01</td><td class="pos">24.4</td><td>3%</td><td>farm</td></tr>
+<tr><td>64</td><td>vfat.io</td><td>Base</td><td>$28.1m</td><td>$8.2m</td><td>41&ndash;104</td><td>0.63</td><td>234.65</td><td class="pos">76.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>65</td><td>Flowdesk</td><td>Ethereum</td><td>$28.0m</td><td>$8.2m</td><td>44&ndash;105</td><td>0.30</td><td>234.87</td><td class="pos">25.4</td><td>3%</td><td>farm</td></tr>
+<tr><td>66</td><td>Anemoy Capital</td><td>Ethereum</td><td>$27.9m</td><td>$8.2m</td><td>41&ndash;107</td><td>0.55</td><td>235.36</td><td class="pos">66.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>67</td><td>marginfi Lending</td><td>Solana</td><td>$27.7m</td><td>$8.2m</td><td>42&ndash;107</td><td>0.78</td><td>236.11</td><td class="pos">95.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>68</td><td>XRPL DEX</td><td>Ripple</td><td>$27.7m</td><td>$8.2m</td><td>41&ndash;108</td><td>0.60</td><td>236.26</td><td class="pos">73.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>69</td><td>Templar Lending</td><td>Stellar</td><td>$27.2m</td><td>$8.1m</td><td>42&ndash;109</td><td>0.45</td><td>238.16</td><td class="pos">54.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>70</td><td>Bitlayer YBTC Family</td><td>Bitcoin</td><td>$27.2m</td><td>$8.1m</td><td>44&ndash;107</td><td>0.55</td><td>238.35</td><td class="pos">67.8</td><td>3%</td><td>farm</td></tr>
+<tr><td>71</td><td>Apex Omni</td><td>Arbitrum</td><td>$26.8m</td><td>$8.0m</td><td>44&ndash;111</td><td>0.61</td><td>239.78</td><td class="pos">75.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>72</td><td>Manta CeDeFi</td><td>Manta</td><td>$26.5m</td><td>$8.0m</td><td>44&ndash;109</td><td>0.62</td><td>241.21</td><td class="pos">78.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>73</td><td>Liminal Basis</td><td>Hyperliquid L1</td><td>$25.7m</td><td>$7.8m</td><td>46&ndash;115</td><td>0.46</td><td>245.02</td><td class="pos">56.6</td><td>3%</td><td>farm</td></tr>
+<tr><td>74</td><td>Zoo Finance</td><td>Binance</td><td>$24.6m</td><td>$7.7m</td><td>48&ndash;116</td><td>0.52</td><td>250.18</td><td class="pos">67.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>75</td><td>Lulo</td><td>Solana</td><td>$24.5m</td><td>$7.6m</td><td>47&ndash;113</td><td>0.59</td><td>250.67</td><td class="pos">76.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>76</td><td>Avant avETH</td><td>Ethereum</td><td>$23.9m</td><td>$7.6m</td><td>46&ndash;121</td><td>0.42</td><td>253.42</td><td class="pos">53.8</td><td>3%</td><td>farm</td></tr>
+<tr><td>77</td><td>GMX Solana</td><td>Solana</td><td>$22.6m</td><td>$7.3m</td><td>49&ndash;123</td><td>0.38</td><td>260.23</td><td class="pos">42.5</td><td>3%</td><td>farm</td></tr>
+<tr><td>78</td><td>Waterline</td><td>Ethereum</td><td>$22.6m</td><td>$7.3m</td><td>53&ndash;122</td><td>0.30</td><td>260.33</td><td class="pos">28.5</td><td>3%</td><td>farm</td></tr>
+<tr><td>79</td><td>D2 Finance</td><td>Hyperliquid L1</td><td>$22.6m</td><td>$7.3m</td><td>48&ndash;122</td><td>0.61</td><td>260.28</td><td class="pos">82.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>80</td><td>Phoenix Perp</td><td>Solana</td><td>$22.5m</td><td>$7.3m</td><td>50&ndash;120</td><td>0.36</td><td>260.79</td><td class="pos">39.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>81</td><td>August Digital</td><td>Monad</td><td>$22.4m</td><td>$7.3m</td><td>49&ndash;123</td><td>0.30</td><td>261.52</td><td class="pos">28.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>82</td><td>Adrastea Validator</td><td>Solana</td><td>$22.1m</td><td>$7.3m</td><td>50&ndash;125</td><td>0.44</td><td>263.18</td><td class="pos">58.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>83</td><td>XION Finance</td><td>XION</td><td>$22.0m</td><td>$7.2m</td><td>50&ndash;118</td><td>0.46</td><td>263.59</td><td class="pos">62.1</td><td>3%</td><td>farm</td></tr>
+<tr><td>84</td><td>Gamma Research</td><td>Monad</td><td>$21.7m</td><td>$7.2m</td><td>51&ndash;122</td><td>0.30</td><td>265.50</td><td class="pos">29.1</td><td>3%</td><td>farm</td></tr>
+<tr><td>85</td><td>RISEx</td><td>RISE</td><td>$21.6m</td><td>$7.2m</td><td>52&ndash;127</td><td>0.35</td><td>266.22</td><td class="pos">38.8</td><td>3%</td><td>farm</td></tr>
+<tr><td>86</td><td>Neutral Trade</td><td>Solana</td><td>$21.4m</td><td>$7.1m</td><td>55&ndash;122</td><td>0.54</td><td>267.34</td><td class="pos">74.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>87</td><td>Agua</td><td>Ethereum</td><td>$20.2m</td><td>$6.9m</td><td>55&ndash;128</td><td>0.31</td><td>274.64</td><td class="pos">31.4</td><td>3%</td><td>farm</td></tr>
+<tr><td>88</td><td>Chain Fusion</td><td>Bitcoin</td><td>$20.1m</td><td>$6.9m</td><td>54&ndash;126</td><td>0.68</td><td>275.21</td><td class="pos">98.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>89</td><td>NEMO Trading</td><td>Ethereum</td><td>$20.1m</td><td>$6.9m</td><td>58&ndash;131</td><td>0.30</td><td>275.52</td><td class="pos">29.8</td><td>3%</td><td>farm</td></tr>
+<tr><td>90</td><td>BisonFi</td><td>Solana</td><td>$20.0m</td><td>$6.9m</td><td>56&ndash;129</td><td>0.31</td><td>276.00</td><td class="pos">30.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>91</td><td>Fira</td><td>Ethereum</td><td>$20.0m</td><td>$6.9m</td><td>54&ndash;130</td><td>0.38</td><td>275.98</td><td class="pos">45.1</td><td>3%</td><td>farm</td></tr>
+<tr><td>92</td><td>Native Credit Pool</td><td>Morph</td><td>$19.1m</td><td>$6.7m</td><td>55&ndash;132</td><td>0.62</td><td>282.32</td><td class="pos">92.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>93</td><td>Felix CDP</td><td>Hyperliquid L1</td><td>$18.9m</td><td>$6.7m</td><td>55&ndash;136</td><td>0.50</td><td>283.51</td><td class="pos">72.9</td><td>3%</td><td>farm</td></tr>
+<tr><td>94</td><td>DeFindex</td><td>Stellar</td><td>$18.5m</td><td>$6.6m</td><td>57&ndash;134</td><td>0.38</td><td>286.54</td><td class="pos">46.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>95</td><td>UltraYield Vaults</td><td>Ethereum</td><td>$18.4m</td><td>$6.6m</td><td>57&ndash;134</td><td>0.42</td><td>287.25</td><td class="pos">61.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>96</td><td>RockSolid Network</td><td>Ethereum</td><td>$18.2m</td><td>$6.5m</td><td>60&ndash;130</td><td>0.42</td><td>289.02</td><td class="pos">61.2</td><td>3%</td><td>farm</td></tr>
+<tr><td>97</td><td>Katana Pre-Launch</td><td>Ethereum</td><td>$17.6m</td><td>$6.4m</td><td>57&ndash;138</td><td>0.47</td><td>293.00</td><td class="pos">70.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>98</td><td>Hyperbeat Earn</td><td>Hyperliquid L1</td><td>$17.6m</td><td>$6.4m</td><td>61&ndash;135</td><td>0.49</td><td>293.17</td><td class="pos">74.3</td><td>3%</td><td>farm</td></tr>
+<tr><td>99</td><td>CommunityV3</td><td>Ethereum</td><td>$17.4m</td><td>$6.4m</td><td>66&ndash;139</td><td>0.29</td><td>295.04</td><td class="pos">30.9</td><td>3%</td><td>farm</td></tr>
+<tr><td>100</td><td>Perena Vaults</td><td>Solana</td><td>$17.2m</td><td>$6.4m</td><td>61&ndash;136</td><td>0.39</td><td>296.21</td><td class="pos">50.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>101</td><td>Tempo Stablecoin Dex</td><td>Tempo</td><td>$17.0m</td><td>$6.3m</td><td>63&ndash;141</td><td>0.36</td><td>297.97</td><td class="pos">45.6</td><td>3%</td><td>farm</td></tr>
+<tr><td>102</td><td>Exponent Strategy Vaults</td><td>Solana</td><td>$17.0m</td><td>$6.3m</td><td>64&ndash;140</td><td>0.33</td><td>298.54</td><td class="pos">36.4</td><td>3%</td><td>farm</td></tr>
+<tr><td>103</td><td>RIF ON CHAIN</td><td>RSK</td><td>$16.7m</td><td>$6.3m</td><td>62&ndash;142</td><td>0.67</td><td>300.96</td><td class="pos">106.3</td><td>3%</td><td>farm</td></tr>
+<tr><td>104</td><td>Hakutora</td><td>Ethereum</td><td>$16.2m</td><td>$6.2m</td><td>66&ndash;140</td><td>0.48</td><td>305.16</td><td class="pos">76.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>105</td><td>9Summits</td><td>Ethereum</td><td>$16.0m</td><td>$6.1m</td><td>69&ndash;143</td><td>0.48</td><td>306.67</td><td class="pos">76.4</td><td>3%</td><td>farm</td></tr>
+<tr><td>106</td><td>NUVA</td><td>Provenance</td><td>$15.9m</td><td>$6.1m</td><td>65&ndash;143</td><td>0.32</td><td>308.38</td><td class="pos">36.8</td><td>3%</td><td>farm</td></tr>
+<tr><td>107</td><td>Agni Finance</td><td>Mantle</td><td>$15.1m</td><td>$5.9m</td><td>69&ndash;149</td><td>0.73</td><td>315.52</td><td class="pos">121.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>108</td><td>Strata Markets</td><td>Ethereum</td><td>$14.9m</td><td>$5.9m</td><td>70&ndash;149</td><td>0.42</td><td>317.66</td><td class="pos">69.1</td><td>3%</td><td>farm</td></tr>
+<tr><td>109</td><td>Syntetika</td><td>Base</td><td>$14.6m</td><td>$5.8m</td><td>73&ndash;144</td><td>0.31</td><td>320.48</td><td class="pos">36.5</td><td>3%</td><td>farm</td></tr>
+<tr><td>110</td><td>Sygnum FIUSD Liquidity Fund</td><td>zkSync Era</td><td>$14.2m</td><td>$5.8m</td><td>77&ndash;150</td><td>0.58</td><td>324.99</td><td class="pos">98.0</td><td>3%</td><td>farm</td></tr>
+<tr><td>111</td><td>Paimon</td><td>Binance</td><td>$14.1m</td><td>$5.7m</td><td>77&ndash;146</td><td>0.38</td><td>326.15</td><td class="pos">52.7</td><td>3%</td><td>farm</td></tr>
+<tr><td>112</td><td>3Jane Lending</td><td>Ethereum</td><td>$14.0m</td><td>$5.7m</td><td>74&ndash;150</td><td>0.44</td><td>326.71</td><td class="pos">74.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>113</td><td>Estate Protocol</td><td>Arbitrum</td><td>$13.9m</td><td>$5.7m</td><td>77&ndash;151</td><td>0.57</td><td>328.00</td><td class="pos">98.0</td><td>2%</td><td>farm</td></tr>
+<tr><td>114</td><td>T3tris Finance</td><td>Arbitrum</td><td>$13.9m</td><td>$5.7m</td><td>73&ndash;152</td><td>0.33</td><td>328.88</td><td class="pos">40.0</td><td>2%</td><td>farm</td></tr>
+<tr><td>115</td><td>Steer Protocol</td><td>Binance</td><td>$13.7m</td><td>$5.7m</td><td>75&ndash;154</td><td>0.75</td><td>330.22</td><td class="pos">130.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>116</td><td>Syntropia</td><td>Ethereum</td><td>$13.6m</td><td>$5.6m</td><td>72&ndash;148</td><td>0.42</td><td>332.17</td><td class="pos">72.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>117</td><td>Exponent Risk Tranching</td><td>Solana</td><td>$13.4m</td><td>$5.6m</td><td>77&ndash;154</td><td>0.32</td><td>334.00</td><td class="pos">39.8</td><td>2%</td><td>farm</td></tr>
+<tr><td>118</td><td>Stellar DEX</td><td>Stellar</td><td>$13.4m</td><td>$5.6m</td><td>76&ndash;152</td><td>0.48</td><td>334.30</td><td class="pos">82.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>119</td><td>GrowiHF</td><td>Hyperliquid L1</td><td>$12.8m</td><td>$5.5m</td><td>80&ndash;155</td><td>0.51</td><td>341.30</td><td class="pos">90.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>120</td><td>Goose</td><td>Binance</td><td>$12.8m</td><td>$5.5m</td><td>79&ndash;157</td><td>0.56</td><td>341.56</td><td class="pos">99.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>121</td><td>Bucket CDP</td><td>Sui</td><td>$12.7m</td><td>$5.4m</td><td>77&ndash;155</td><td>0.74</td><td>343.26</td><td class="pos">133.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>122</td><td>STRATO CDP</td><td>Strato</td><td>$12.6m</td><td>$5.4m</td><td>79&ndash;157</td><td>0.34</td><td>343.61</td><td class="pos">50.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>123</td><td>Theo Network thBill</td><td>Stable</td><td>$11.8m</td><td>$5.2m</td><td>81&ndash;158</td><td>0.44</td><td>354.67</td><td class="pos">80.4</td><td>2%</td><td>farm</td></tr>
+<tr><td>124</td><td>FstSwap</td><td>Binance</td><td>$11.8m</td><td>$5.2m</td><td>80&ndash;158</td><td>0.82</td><td>355.56</td><td class="pos">154.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>125</td><td>BounceBit Prime</td><td>Binance</td><td>$11.4m</td><td>$5.1m</td><td>91&ndash;165</td><td>0.41</td><td>360.46</td><td class="pos">77.0</td><td>2%</td><td>farm</td></tr>
+<tr><td>126</td><td>Tessera V</td><td>Solana</td><td>$11.1m</td><td>$5.1m</td><td>87&ndash;161</td><td>0.31</td><td>365.47</td><td class="pos">41.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>127</td><td>Qearn</td><td>Qubic</td><td>$11.0m</td><td>$5.0m</td><td>88&ndash;165</td><td>0.51</td><td>367.08</td><td class="pos">97.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>128</td><td>YieldFi</td><td>Ethereum</td><td>$10.8m</td><td>$5.0m</td><td>91&ndash;163</td><td>0.54</td><td>371.12</td><td class="pos">104.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>129</td><td>Snuggle</td><td>Robinhood Chain</td><td>$10.7m</td><td>$5.0m</td><td>91&ndash;167</td><td>0.38</td><td>372.47</td><td class="pos">60.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>130</td><td>Predict Fun</td><td>Binance</td><td>$10.7m</td><td>$5.0m</td><td>92&ndash;164</td><td>0.58</td><td>372.82</td><td class="pos">114.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>131</td><td>SharpByte Capital</td><td>Monad</td><td>$10.6m</td><td>$5.0m</td><td>91&ndash;165</td><td>0.30</td><td>373.29</td><td class="pos">42.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>132</td><td>TAU Labs</td><td>Ethereum</td><td>$10.5m</td><td>$4.9m</td><td>86&ndash;166</td><td>0.40</td><td>374.95</td><td class="pos">65.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>133</td><td>Kava Mint</td><td>Kava</td><td>$10.5m</td><td>$4.9m</td><td>94&ndash;165</td><td>0.54</td><td>375.42</td><td class="pos">105.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>134</td><td>Set Protocol</td><td>Ethereum</td><td>$10.1m</td><td>$4.8m</td><td>96&ndash;168</td><td>0.54</td><td>381.96</td><td class="pos">107.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>135</td><td>Reya Perps</td><td>Reya Network</td><td>$9.8m</td><td>$4.7m</td><td>97&ndash;167</td><td>0.59</td><td>388.06</td><td class="pos">121.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>136</td><td>SuperEarn</td><td>Klaytn</td><td>$9.8m</td><td>$4.7m</td><td>100&ndash;167</td><td>0.39</td><td>388.92</td><td class="pos">66.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>137</td><td>BIMA CDP</td><td>Bitcoin</td><td>$9.7m</td><td>$4.7m</td><td>97&ndash;165</td><td>0.48</td><td>390.68</td><td class="pos">97.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>138</td><td>Abstract</td><td>Ethereum</td><td>$9.4m</td><td>$4.6m</td><td>99&ndash;169</td><td>0.54</td><td>396.35</td><td class="pos">111.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>139</td><td>Vena Finance</td><td>Fluent</td><td>$9.2m</td><td>$4.6m</td><td>101&ndash;169</td><td>0.34</td><td>399.61</td><td class="pos">51.4</td><td>2%</td><td>farm</td></tr>
+<tr><td>140</td><td>Manifest Trade</td><td>Solana</td><td>$9.1m</td><td>$4.6m</td><td>104&ndash;169</td><td>0.56</td><td>402.56</td><td class="pos">118.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>141</td><td>BEND</td><td>Berachain</td><td>$9.0m</td><td>$4.5m</td><td>105&ndash;169</td><td>0.42</td><td>403.72</td><td class="pos">88.4</td><td>2%</td><td>farm</td></tr>
+<tr><td>142</td><td>Binaryx Platform</td><td>Polygon</td><td>$9.0m</td><td>$4.5m</td><td>101&ndash;170</td><td>0.67</td><td>404.03</td><td class="pos">142.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>143</td><td>Vesu</td><td>Starknet</td><td>$8.9m</td><td>$4.5m</td><td>102&ndash;171</td><td>0.61</td><td>405.68</td><td class="pos">129.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>144</td><td>Byreal</td><td>Solana</td><td>$8.9m</td><td>$4.5m</td><td>102&ndash;170</td><td>0.47</td><td>406.73</td><td class="pos">99.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>145</td><td>Antarctic</td><td>Arbitrum</td><td>$8.4m</td><td>$4.4m</td><td>107&ndash;174</td><td>0.41</td><td>418.80</td><td class="pos">75.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>146</td><td>MEV Capital</td><td>Ethereum</td><td>$8.3m</td><td>$4.4m</td><td>107&ndash;172</td><td>0.48</td><td>419.65</td><td class="pos">106.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>147</td><td>Valantis stHYPE Restaking</td><td>Hyperliquid L1</td><td>$8.2m</td><td>$4.3m</td><td>110&ndash;173</td><td>0.29</td><td>422.39</td><td class="pos">45.0</td><td>2%</td><td>farm</td></tr>
+<tr><td>148</td><td>Pangolins</td><td>Base</td><td>$8.2m</td><td>$4.3m</td><td>109&ndash;174</td><td>0.30</td><td>423.16</td><td class="pos">48.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>149</td><td>Icarus CL</td><td>RISE</td><td>$8.0m</td><td>$4.3m</td><td>110&ndash;172</td><td>0.31</td><td>427.16</td><td class="pos">49.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>150</td><td>SUBFROST</td><td>Bitcoin</td><td>$7.8m</td><td>$4.2m</td><td>116&ndash;174</td><td>0.32</td><td>433.34</td><td class="pos">51.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>151</td><td>Block Analitica</td><td>Base</td><td>$7.7m</td><td>$4.2m</td><td>111&ndash;175</td><td>0.48</td><td>434.35</td><td class="pos">110.1</td><td>2%</td><td>farm</td></tr>
+<tr><td>152</td><td>Stellar AMM</td><td>Stellar</td><td>$7.7m</td><td>$4.2m</td><td>108&ndash;175</td><td>0.34</td><td>436.43</td><td class="pos">65.1</td><td>2%</td><td>farm</td></tr>
+<tr><td>153</td><td>BULK</td><td>Solana</td><td>$7.5m</td><td>$4.1m</td><td>112&ndash;175</td><td>0.33</td><td>441.31</td><td class="pos">55.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>154</td><td>Katana DEX</td><td>Ronin</td><td>$7.5m</td><td>$4.1m</td><td>121&ndash;175</td><td>0.88</td><td>442.38</td><td class="pos">208.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>155</td><td>Anthias Labs</td><td>Base</td><td>$7.3m</td><td>$4.1m</td><td>113&ndash;176</td><td>0.35</td><td>445.54</td><td class="pos">67.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>156</td><td>SyncSwap</td><td>zkSync Era</td><td>$7.3m</td><td>$4.1m</td><td>117&ndash;175</td><td>0.77</td><td>448.08</td><td class="pos">183.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>157</td><td>MetalX Swap</td><td>Proton</td><td>$7.2m</td><td>$4.0m</td><td>113&ndash;175</td><td>0.85</td><td>449.47</td><td class="pos">205.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>158</td><td>Defa By InvoiceMate</td><td>Stellar</td><td>$7.2m</td><td>$4.0m</td><td>115&ndash;175</td><td>0.37</td><td>450.50</td><td class="pos">73.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>159</td><td>Monolith Market</td><td>Ethereum</td><td>$7.2m</td><td>$4.0m</td><td>114&ndash;175</td><td>0.35</td><td>450.71</td><td class="pos">68.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>160</td><td>Fluxion Network</td><td>Mantle</td><td>$7.1m</td><td>$4.0m</td><td>117&ndash;176</td><td>0.39</td><td>452.34</td><td class="pos">78.1</td><td>2%</td><td>farm</td></tr>
+<tr><td>161</td><td>Vault Street</td><td>Ethereum</td><td>$7.0m</td><td>$4.0m</td><td>120&ndash;176</td><td>0.32</td><td>455.79</td><td class="pos">55.8</td><td>2%</td><td>farm</td></tr>
+<tr><td>162</td><td>HertzFlow</td><td>Binance</td><td>$6.9m</td><td>$4.0m</td><td>119&ndash;176</td><td>0.31</td><td>457.53</td><td class="pos">52.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>163</td><td>Boros</td><td>Arbitrum</td><td>$6.8m</td><td>$3.9m</td><td>120&ndash;176</td><td>0.45</td><td>460.73</td><td class="pos">109.1</td><td>2%</td><td>farm</td></tr>
+<tr><td>164</td><td>TurboFlow Perps</td><td>Binance</td><td>$6.7m</td><td>$3.9m</td><td>119&ndash;176</td><td>0.42</td><td>466.88</td><td class="pos">101.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>165</td><td>Aftermath afLP</td><td>Sui</td><td>$6.5m</td><td>$3.8m</td><td>125&ndash;177</td><td>0.36</td><td>473.21</td><td class="pos">75.2</td><td>2%</td><td>farm</td></tr>
+<tr><td>166</td><td>Loopscale Curation</td><td>Solana</td><td>$6.4m</td><td>$3.8m</td><td>120&ndash;176</td><td>0.30</td><td>476.15</td><td class="pos">53.0</td><td>2%</td><td>farm</td></tr>
+<tr><td>167</td><td>StableHodl</td><td>Polygon</td><td>$6.4m</td><td>$3.8m</td><td>126&ndash;176</td><td>0.47</td><td>477.03</td><td class="pos">117.8</td><td>2%</td><td>farm</td></tr>
+<tr><td>168</td><td>Temple</td><td>Canton</td><td>$6.3m</td><td>$3.8m</td><td>128&ndash;177</td><td>0.31</td><td>479.13</td><td class="pos">56.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>169</td><td>Granite</td><td>Stacks</td><td>$6.2m</td><td>$3.7m</td><td>128&ndash;177</td><td>0.48</td><td>483.83</td><td class="pos">121.5</td><td>2%</td><td>farm</td></tr>
+<tr><td>170</td><td>Swan DAO</td><td>Ethereum</td><td>$6.1m</td><td>$3.7m</td><td>130&ndash;178</td><td>0.28</td><td>485.27</td><td class="pos">51.4</td><td>2%</td><td>farm</td></tr>
+<tr><td>171</td><td>BTCFi CDP</td><td>Bifrost Network</td><td>$6.0m</td><td>$3.7m</td><td>130&ndash;177</td><td>0.64</td><td>489.00</td><td class="pos">165.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>172</td><td>Mezzanine</td><td>Ethereum</td><td>$5.9m</td><td>$3.6m</td><td>134&ndash;177</td><td>0.29</td><td>495.74</td><td class="pos">53.6</td><td>2%</td><td>farm</td></tr>
+<tr><td>173</td><td>DAMM Capital</td><td>Ethereum</td><td>$5.8m</td><td>$3.6m</td><td>131&ndash;178</td><td>0.30</td><td>497.60</td><td class="pos">56.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>174</td><td>alphagrowth</td><td>Base</td><td>$5.8m</td><td>$3.6m</td><td>130&ndash;178</td><td>0.43</td><td>498.49</td><td class="pos">112.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>175</td><td>Flying Tulip ftUSD</td><td>Ethereum</td><td>$5.7m</td><td>$3.6m</td><td>133&ndash;178</td><td>0.35</td><td>502.47</td><td class="pos">77.3</td><td>2%</td><td>farm</td></tr>
+<tr><td>176</td><td>GoonFi</td><td>Solana</td><td>$5.2m</td><td>$3.4m</td><td>141&ndash;178</td><td>0.31</td><td>524.68</td><td class="pos">60.9</td><td>2%</td><td>farm</td></tr>
+<tr><td>177</td><td>Monarq</td><td>Flare</td><td>$5.1m</td><td>$3.4m</td><td>136&ndash;178</td><td>0.30</td><td>527.77</td><td class="pos">60.7</td><td>2%</td><td>farm</td></tr>
+<tr><td>178</td><td>Nucleus</td><td>Plume Mainnet</td><td>$5.0m</td><td>$3.3m</td><td>138&ndash;178</td><td>0.55</td><td>535.60</td><td class="pos">155.5</td><td>2%</td><td>farm</td></tr>
+    </tbody>
+  </table>
+  <p class="note">That is the whole ranking, literal in this file: 178 rows, each with its range, odds, grant,
+  net dollars per hour, break-even and verdict. Slug, category, gas, plan and downside per row are added by
+  <code>z-app.js</code> for a human reader; nothing above depends on it.</p>
+</section>
+<section class="panel" id="value">
+  <h2>The value model — what an implied launch value is</h2>
+  <p class="lede">The implied value is not a hand-picked list. It is the snapshot's own figure: fit market cap against
+  TVL over the 128 protocols that already trade, then read that line at a tokenless protocol's TVL.</p>
+  <p class="formula">log10(market cap) = 3.0247 + 0.5223 &times; log10(TVL)
+    &nbsp;&nbsp;<span class="note">in-sample Spearman-free correlation 0.440 over n=128</span></p>
+  <table class="tbl">
+    <thead><tr><th>held-out design</th><th>split</th><th class="num">correlation of predicted vs real</th><th class="num">folds</th></tr></thead>
+    <tbody>
+      <tr><td>Design A</td><td>five folds, fold = seeded hash of the protocol's slug</td><td class="num">0.390</td><td class="num">5</td></tr>
+      <tr><td>Design B</td><td>cut 2024-02-18 — a split on listing date</td><td class="num">0.255</td><td class="num">1</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>The splits are not collinear with the fitted term.</b> Design A folds on a hash of the slug — an
+  identifier with no relation to TVL — so a protocol's fold membership cannot encode its size; it is the split that
+  cannot leak the fitted quantity. Design B splits on the protocol's own <i>listing date</i>. A validation split is
+  collinear with the fitted term when membership in the hold-out is a function of that term; listing date is not TVL
+  (a $20m protocol and a $2bn protocol were both listed in 2021), so the hold-out is built from a column the anchor
+  never reads. The two designs also disagree, 0.390 against 0.255, which is
+  the point of running both: a single split would have hidden that the anchor travels better across slugs than across
+  listing eras.</p>
+  <table class="tbl">
+    <thead><tr><th class="num">TVL band</th><th class="num">n</th><th class="num">median market cap</th><th class="num">25th pct</th><th class="num">75th pct</th></tr></thead>
+    <tbody>
+      <tr><td class="num">$5m-$10m</td><td class="num">27</td><td class="num">$5.0m</td><td class="num">$1.1m</td><td class="num">$8.3m</td></tr>
+      <tr><td class="num">$10m-$50m</td><td class="num">49</td><td class="num">$9.1m</td><td class="num">$1.8m</td><td class="num">$35.0m</td></tr>
+      <tr><td class="num">$50m-$250m</td><td class="num">29</td><td class="num">$14.1m</td><td class="num">$4.4m</td><td class="num">$63.4m</td></tr>
+      <tr><td class="num">$250m-$1bn</td><td class="num">9</td><td class="num">$40.0m</td><td class="num">$22.5m</td><td class="num">$131.8m</td></tr>
+      <tr><td class="num">$1bn-$5bn</td><td class="num">10</td><td class="num">$66.6m</td><td class="num">$21.0m</td><td class="num">$156.0m</td></tr>
+      <tr><td class="num">$5bn+</td><td class="num">4</td><td class="num">$919.7m</td><td class="num">$251.0m</td><td class="num">$1.97bn</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="panel" id="terms">
+  <h2>Every fitted term, under both held-out designs</h2>
+  <p class="hint">Each candidate reaches the model only if <b>both</b> held-out designs lift it above AUC 0.55. A term
+  that fails is dropped and named, with both of its scores — a dropped term is a result, not an omission. Dropping is
+  reported: the model that survives carries <b>age_days</b>.</p>
+  <table class="tbl">
+    <thead><tr><th>candidate term</th><th class="num">in-sample AUC</th><th class="num">AUC Design A</th><th class="num">AUC Design B</th><th>verdict</th><th>note</th></tr></thead>
+    <tbody>
+      <tr><td>log10_tvl</td><td class="num">0.525</td><td class="num">0.525</td><td class="num">0.428</td><td class="dropped">dropped</td><td class="note">failed: A 0.525, B 0.428; a term needs both above 0.55 to be kept</td></tr>
+      <tr><td>age_days</td><td class="num">0.691</td><td class="num">0.690</td><td class="num">0.562</td><td class="kept">KEPT</td><td class="note">kept: A 0.690, B 0.562; the fitted coefficient agrees with the reading (+0.725 per sd) and its 90% interval excludes zero</td></tr>
+      <tr><td>category_prior</td><td class="num">0.729</td><td class="num">0.632</td><td class="num">0.525</td><td class="dropped">dropped</td><td class="note">failed: A 0.632, B 0.525; a term needs both above 0.55 to be kept</td></tr>
+      <tr><td>growth_7d_pct</td><td class="num">0.415</td><td class="num">0.587</td><td class="num">0.547</td><td class="dropped">dropped</td><td class="note">failed: A 0.587, B 0.547; a term needs both above 0.55 to be kept</td></tr>
+      <tr><td>chain_count</td><td class="num">0.533</td><td class="num">0.532</td><td class="num">0.488</td><td class="dropped">dropped</td><td class="note">failed: A 0.532, B 0.488; a term needs both above 0.55 to be kept</td></tr>
+      <tr><td>tvl_age_ratio</td><td class="num">0.318</td><td class="num">0.685</td><td class="num">0.497</td><td class="dropped">dropped</td><td class="note">failed: A 0.685, B 0.497; a term needs both above 0.55 to be kept</td></tr>
+      <tr><td>category_breadth</td><td class="num">0.536</td><td class="num">0.515</td><td class="num">0.422</td><td class="dropped">dropped</td><td class="note">failed: A 0.515, B 0.422; a term needs both above 0.55 to be kept</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Terms that failed, with both scores.</b> log10_tvl (A 0.525, B 0.428); category_prior (A 0.632, B 0.525); growth_7d_pct (A 0.587, B 0.547); chain_count (A 0.532, B 0.488); tvl_age_ratio (A 0.685, B 0.497); category_breadth (A 0.515, B 0.422).</p>
+</section>
+<section class="panel" id="odds">
+  <h2>The peer-odds model — will this protocol reach a token at all?</h2>
+  <p class="lede">Read off the snapshot's own token-bearing records: among protocols like this one, how often did a token
+  arrive? The model that survives both designs carries <b>age_days</b>.</p>
+  <table class="tbl">
+    <thead><tr><th>measure</th><th class="num">value</th><th>reading</th></tr></thead>
+    <tbody>
+      <tr><td>in-sample AUC</td><td class="num">0.691</td><td>overstated by construction — the model saw these records</td></tr>
+      <tr><td>held-out AUC, Design A</td><td class="num">0.690</td><td>folds 0.675/0.715/0.685/0.726/0.649</td></tr>
+      <tr><td>held-out AUC, Design B</td><td class="num">0.562</td><td>cut 2025-01-06: 435 train / 323 test, train-side 0.553</td></tr>
+      <tr><td>Design B, 25th-percentile cut</td><td class="num">0.622</td><td>a second cut of the same date column, to show the score is not a lucky split</td></tr>
+      <tr><td>Design B, 75th-percentile cut</td><td class="num">0.538</td><td>the third cut; the three together bound how much the date split moves the score</td></tr>
+      <tr><td>bootstrap 90% interval</td><td class="num">0.655–0.725</td><td>over 400 resampled refits of the same model</td></tr>
+      <tr><td>mean fitted probability</td><td class="num">0.550</td><td>the baseline odds a tokenless protocol on this board carries</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>Said plainly:</b> useful only under the stronger design: A 0.690, B 0.562. At best the odds separate the two groups, and a held-out score on 758 records still carries a wide interval. The two held-out designs disagree by 0.128: design A 0.690, design B 0.562 — the weaker one, 0.562, sits near chance, so treat this term as weak and not settled.</p>
+  <table class="tbl">
+    <thead><tr><th class="num">decile</th><th class="num">n</th><th class="num">predicted</th><th class="num">observed</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">75</td><td class="num">0.305</td><td class="num">0.267</td></tr>
+      <tr><td class="num">2</td><td class="num">75</td><td class="num">0.366</td><td class="num">0.373</td></tr>
+      <tr><td class="num">3</td><td class="num">75</td><td class="num">0.429</td><td class="num">0.347</td></tr>
+      <tr><td class="num">4</td><td class="num">75</td><td class="num">0.488</td><td class="num">0.413</td></tr>
+      <tr><td class="num">5</td><td class="num">75</td><td class="num">0.533</td><td class="num">0.720</td></tr>
+      <tr><td class="num">6</td><td class="num">75</td><td class="num">0.538</td><td class="num">0.653</td></tr>
+      <tr><td class="num">7</td><td class="num">75</td><td class="num">0.578</td><td class="num">0.480</td></tr>
+      <tr><td class="num">8</td><td class="num">75</td><td class="num">0.650</td><td class="num">0.640</td></tr>
+      <tr><td class="num">9</td><td class="num">75</td><td class="num">0.748</td><td class="num">0.800</td></tr>
+      <tr><td class="num">10</td><td class="num">83</td><td class="num">0.837</td><td class="num">0.771</td></tr>
+    </tbody>
+  </table>
+</section>
+<section class="panel" id="econ">
+  <h2>Farm economics — what acting on a row really costs and pays</h2>
+  <p class="lede">An airdrop does not pay pro-rata to a deposit: if it did, a $150 test position could never recover
+  $18 of gas and every row would read the same. It pays a <b>flat share to each qualifying account</b> plus a smaller
+  pro-rata component. So the row's grant is the implied pool (8% of the implied launch value) split over the
+  qualifying accounts, estimated from the protocol's own TVL at a stated average position size — the one structural
+  assumption the model makes.</p>
+  <p class="formula">pool&nbsp;$ = implied&nbsp;$ &times; 0.08 &nbsp;·&nbsp; accounts = TVL / $20,000 (capped 50–250,000) &nbsp;·&nbsp;
+    grant&nbsp;$ = pool &times; 0.5 / accounts + pool &times; 0.5 &times; deposit / TVL<br>
+    net&nbsp;$/h = (odds &times; grant &minus; gas) / plan hours &nbsp;·&nbsp; break-even = gas / grant</p>
+  <table class="tbl">
+    <thead><tr><th>measure</th><th class="num">value</th><th>reading</th></tr></thead>
+    <tbody>
+      <tr><td><b>rows marked do not farm</b></td><td class="num"><b>3 of 178</b></td><td>the plan's net is not positive at its own fitted odds: the row says so on its own line</td></tr>
+      <tr><td>rows whose plan pays</td><td class="num">175</td><td>grant clears gas after the odds and the hours</td></tr>
+      <tr><td>best net $/hour on the board</td><td class="num">208.49</td><td>Katana DEX, the smallest protocol on the board</td></tr>
+      <tr><td>worst net $/hour on the board</td><td class="num">-2.89</td><td>Steakhouse Financial, the largest</td></tr>
+      <tr><td>gas per plan</td><td class="num">$8 / $12 / $18</td><td>by TVL band (&lt;$100m / &lt;$1bn / &ge;$1bn), paid and never recovered</td></tr>
+      <tr><td>plan hours</td><td class="num">1.83–3.75</td><td>setup, weekly actions over the hold, exit and log, from the plan's own steps</td></tr>
+    </tbody>
+  </table>
+  <p class="note"><b>The do-not-farm rows, named.</b> Steakhouse Financial (rank 1, $2.75bn TVL, net -2.89 $/h, break-even 68.2%); Gauntlet (rank 2, $1.58bn TVL, net -0.77 $/h, break-even 52.3%); Veda (rank 3, $1.56bn TVL, net -0.05 $/h, break-even 52.1%).
+  Each is among the largest protocols on the board: its implied pool is large, but split over 137,699–137,699 qualifying accounts, one test position is too small a slice to cover the gas. The board says so per row rather than burying it in a paragraph.</p>
+</section>
+<section class="panel" id="ledger">
+  <h2>The ledger — all 758 protocols accounted for</h2>
+  <p class="lede">Every protocol in the snapshot appears exactly once: ranked on the board, or excluded with a reason.
+  The program refuses to write a board when the count does not close.</p>
+  <p class="formula">ranked&nbsp;178 + carried&nbsp;20 + excluded&nbsp;560 = <b>758</b>
+    &nbsp;vs the snapshot's <b>758</b> &nbsp;→&nbsp; <b>BALANCED</b>
+    &nbsp;·&nbsp; watchlist slugs covered 40 of 40</p>
+  <table class="tbl">
+    <thead><tr><th>code</th><th class="num">protocols</th><th>reason</th></tr></thead>
+    <tbody>
+      <tr><td>R</td><td class="num">178</td><td>ranked on the board: records no token, and its implied value places it among the board&#39;s rows</td></tr>
+      <tr><td>W</td><td class="num">20</td><td>carried, not placed: records no token and clears the ledger floor, but its implied value puts it below the board&#39;s cut</td></tr>
+      <tr><td>X1</td><td class="num">416</td><td>excluded, its record already carries a token, so there is no launch for the board to value; its own market cap is read in the live-token view instead</td></tr>
+      <tr><td>X2</td><td class="num">133</td><td>excluded, a wrapped, staked or bridged product of a token that already trades, never a protocol waiting on a launch of its own</td></tr>
+      <tr><td>X4</td><td class="num">11</td><td>excluded, its name ends in a version marker, so it is a pool or instance of another protocol rather than a launch of its own</td></tr>
+    </tbody>
+  </table>
+  <p class="note">The full ledger, one line per protocol with its status and code, is in <code>ledger.txt</code> and
+  <code>ledger.json</code>, both written by the same run. The counts above are the ones the program checks before it writes
+  anything.</p>
+</section>
+<section class="panel" id="live">
+  <h2>Already trading, for comparison</h2>
+  <p class="hint">The anchor is fitted on the 24 snapshot protocols whose token already trades — among them
+  Rain ($6.6m TVL, $2.65bn cap), Aave V2 ($90.9m TVL, $1.72bn cap), Mantle Bridge ($91.6m TVL, $1.33bn cap), Bitway Earn ($33.4m TVL, $1.21bn cap), Polygon Bridge ($2.56bn TVL, $901.7m cap), Falcon Finance ($1.56bn TVL, $318.1m cap). The board's implied
+  values are that same line read at a tokenless protocol's size, so this is what the anchor was measured against. The
+  full live rows are in <code>radar.json</code>.</p>
+</section>
+<section class="panel wide" id="cannot">
+  <h2>What this radar cannot know</h2>
+  <ol class="cannot">
+    <li>It cannot see a launch, only a rebound. The curve is fitted to protocols that already trade; a protocol whose token was never indexed, or was delisted, is invisible here, so the fitted odds are the odds among protocols someone bothered to track.</li>
+    <li>It cannot date the token, only the protocol. The snapshot records when a protocol was listed, not when its token appeared, so &quot;age at first listing&quot; is a proxy for &quot;time before a token&quot;, and the two are not the same measurement. 113 of 758 protocols carry no listing date at all and are carried, not scored.</li>
+    <li>It cannot tell a real plan from a wash-traded one. The snapshot carries TVL and a 7-day change, not the deposit history behind them: a protocol can hold TVL it minted itself, and nothing here separates that from TVL that a market chose to place.</li>
+    <li>It cannot see the terms of a future launch. No snapshot holds the airdrop rules, the vesting, the claim window or the eligibility filter of a token that has not been announced. The implied value is a size-based expectation, not a promise, and the odds are a frequency among peers, not a schedule.</li>
+    <li>It cannot see who else is farming. The peer counts say how often a category and a TVL band reached a token before; they say nothing about how many wallets are already positioned, so the odds are silent on the one thing that decides what a farm actually pays.</li>
+    <li>It cannot see a protocol&#39;s own risk. The cost of being wrong prices gas and the hours a plan costs, not a contract failure, a depeg, a governance seizure or an exit that cannot be made at the price shown. Those are the losses that dominate, and no field in the snapshot measures them.</li>
+    <li>Its ordering is mostly unresolved and it says so. 758 protocols, 416 already trading, and one snapshot: the rank ranges are wide because the evidence is thin, and a row&#39;s exact place is a coin flip against its neighbours. The radar is a shortlist, not a queue.</li>
+    <li>It cannot be re-run against a fresher world. The model reads one sealed snapshot and refuses the network; a TVL figure that moved yesterday, a listing that opened last week and a fee change this morning are all outside it.</li>
+  </ol>
+</section>
+<section class="panel wide" id="howto">
+  <h2>How to read this page</h2>
+  <ol class="howto">
+    <li>Every number above is literal text in this file, before any script. Nothing on this page is computed by
+      JavaScript; the script only adds sorting, filtering and the detail view for a human reader.</li>
+    <li>The ranking is a <b>value ordering</b>, not a promise. Rank 1 is highest implied launch value; it is also the
+      protocol whose farm economics are worst, and the page says both.</li>
+    <li>Read the <b>range</b> column with the rank. Where a range is wide, the rank is a region, not a place.</li>
+    <li>Read the <b>verdict</b> column before the rank. A high rank with a &ldquo;do not farm&rdquo; verdict is a protocol worth
+      watching and not worth paying gas for.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <p>Snapshot 2026-11-14 · DefiLlama https://api.llama.fi/protocols, fetched 2026-11-14T01:18:33.201Z · model radar-5/rank-range · rank ranges from 400 bootstrap
+  resamples (log10 perturbation 0.0804) · no network, no clock: two runs of the model write byte-identical files.</p>
+</footer>
+</main>
+
+<script src="z-data.js"></script>
+<script src="z-prose.js"></script>
+<script src="z-app.js"></script>
+</body>
+</html>
