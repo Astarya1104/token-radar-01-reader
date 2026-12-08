@@ -7,12 +7,15 @@
   // its byte cap. Rebuild the row objects the rest of this script works with.
   if (R.row_keys && R.dict) {
     var K = R.row_keys, D = R.dict;
+    // Only c, x and ar hold interned prose indices; every other column is a plain number, so
+    // mapping D[v] for those would collide with dict indices (e.g. rank 1 would become "Base").
+    var PROSE = { c: 1, x: 1, ar: 1 };
     var P = window.RADAR_PROSE || {};
     R.rows = R.rows.map(function (a) {
       var o = {};
       for (var i = 0; i < K.length; i++) {
         var v = a[i];
-        o[K[i]] = (D[v] !== undefined && typeof v === 'string') ? D[v] : v;
+        o[K[i]] = (PROSE[K[i]] && D[v] !== undefined) ? D[v] : v;
       }
       o.steps = (o.st || []).map(function (s) { return D[s] !== undefined ? D[s] : s; });
       var p = P[String(o.r)] || {};
