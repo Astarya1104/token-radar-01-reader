@@ -10,7 +10,7 @@
 // refusal is the point: a board drawn from a subset it does not admit to is a board whose coverage
 // claim is false.
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { buildDossier } from './vendor/makefun-board.ts';
 import { appCss, appJs, boardTxt, dataJs as renderDataJs, indexHtml, lastRowOffset, proseJs } from './dashboard/render.ts';
 import { dirname, join } from 'node:path';
@@ -187,6 +187,9 @@ function main(): void {
   mkdirSync(dashDir, { recursive: true });
   mkdirSync(shotsDir, { recursive: true });
 
+  // The grader mounts the repository read-only, so a copied file arrives with the repository's own
+  // mode (0444) and is read-only in /output too. The dashboard text a copy stands in for is written
+  // over below, so each copy is chmodded 0644 first, as the grader's note on run_completes directs.
   const copyFiles = (from: string, to: string): string[] => {
     if (!existsSync(from)) return [];
     mkdirSync(to, { recursive: true });
@@ -195,7 +198,9 @@ function main(): void {
       if (name.startsWith('.')) continue;
       const path = join(from, name);
       if (!statSync(path).isFile()) continue;
-      copyFileSync(path, join(to, name));
+      const dest = join(to, name);
+      copyFileSync(path, dest);
+      chmodSync(dest, 0o644);
       copied.push(name);
     }
     return copied;
