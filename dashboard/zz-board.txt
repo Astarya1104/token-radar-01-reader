@@ -3,184 +3,184 @@ model radar-5/rank-range · rank ranges from 400 bootstrap resamples (log10 pert
 
 rank | range | above | protocol (slug) | chain | TVL | implied value | odds | grant | gas | net/hr | break-even | verdict
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-   1 |       1-4 |    no | Steakhouse Financial (steakhouse-financial) | Base | $2,753,981,495 | $90,123,744 | 0.482 | $26.38 | $18 | 14.87 | 68.2% | farm
-   2 |       1-6 |    no | Gauntlet (gauntlet) | Base | $1,577,685,462 | $67,372,395 | 0.482 | $34.42 | $18 | 14.87 | 52.3% | farm
-   3 |       1-6 |    no | Veda (veda) | Ink | $1,563,415,482 | $67,053,449 | 0.518 | $34.57 | $18 | 16.69 | 52.1% | farm
-   4 |       1-8 |    no | USDD (usdd) | Tron | $1,055,793,606 | $54,623,215 | 0.509 | $41.70 | $18 | 16.26 | 43.2% | farm
-   5 |      3-12 |    no | Nonce Capital (nonce-capital) | Ethereum | $513,783,671 | $37,498,445 | 0.295 | $58.68 | $12 | 3.64 | 20.4% | farm
-   6 |      3-11 |    no | Upshift (upshift) | Ethereum | $499,083,733 | $36,934,236 | 0.549 | $59.50 | $12 | 14.87 | 20.2% | farm
-   7 |      4-17 |    no | Bittensor dTAO (bittensor-dtao) | Bittensor | $376,026,255 | $31,857,657 | 0.299 | $68.12 | $12 | 3.74 | 17.6% | farm
-   8 |      4-21 |    no | OnRe (onre) | Solana | $308,882,355 | $28,747,445 | 0.460 | $74.83 | $12 | 11.41 | 16.0% | farm
-   9 |      5-22 |    no | RockawayX (rockawayx) | Ethereum | $292,506,628 | $27,941,120 | 0.362 | $76.80 | $12 | 6.37 | 15.6% | farm
-  10 |      5-23 |    no | Symbiotic (symbiotic) | Ethereum | $253,923,299 | $25,951,316 | 0.617 | $82.17 | $12 | 17.54 | 14.6% | farm
-  11 |      6-25 |    no | OpenTrade (opentrade) | Avalanche | $241,501,527 | $25,280,348 | 0.548 | $84.16 | $12 | 14.84 | 14.3% | farm
-  12 |      7-27 |    no | Hyperithm (hyperithm) | Monad | $221,638,535 | $24,172,179 | 0.482 | $87.68 | $12 | 12.26 | 13.7% | farm
-  13 |      6-26 |    no | Lightning Network (lightning-network) | Bitcoin | $217,862,346 | $23,956,209 | 0.536 | $88.41 | $12 | 14.36 | 13.6% | farm
-  14 |      6-28 |    no | Plume Vaults (plume-vaults) | Ethereum | $211,537,977 | $23,590,455 | 0.564 | $89.66 | $12 | 15.47 | 13.4% | farm
-  15 |      7-27 |    no | K3 Capital (k3-capital) | Monad | $207,711,162 | $23,366,600 | 0.482 | $90.44 | $12 | 12.26 | 13.3% | farm
-  16 |      7-30 |    no | Hive Protocol (hive-protocol) | BSquared | $198,776,765 | $22,836,170 | 0.632 | $92.36 | $12 | 18.12 | 13.0% | farm
-  17 |      6-27 |    no | R25 (r25) | Pharos | $198,206,607 | $22,801,938 | 0.349 | $92.50 | $12 | 5.96 | 13.0% | farm
-  18 |      8-30 |    no | b14g (b14g) | Bitcoin | $173,941,404 | $21,298,616 | 0.543 | $98.45 | $12 | 14.62 | 12.2% | farm
-  19 |      9-33 |    no | Clearstar (clearstar) | Flare | $161,773,491 | $20,507,008 | 0.482 | $101.91 | $12 | 12.26 | 11.8% | farm
-  20 |     11-33 |    no | Saturn (saturn) | Ethereum | $154,313,682 | $20,007,570 | 0.356 | $104.24 | $12 | 6.20 | 11.5% | farm
-  21 |     10-34 |    no | Lagoon (lagoon) | Ethereum | $151,263,522 | $19,800,045 | 0.541 | $105.24 | $12 | 14.58 | 11.4% | farm
-  22 |     10-36 |    no | Curvance (curvance) | Monad | $136,345,059 | $18,754,898 | 0.407 | $110.60 | $12 | 7.86 | 10.9% | farm
-  23 |     12-38 |    no | Galaxy Curation (galaxy-curation) | Arc | $129,994,276 | $18,293,462 | 0.341 | $113.14 | $12 | 4.95 | 10.6% | farm
-  24 |     12-40 |    no | Tydro (tydro) | Ink | $111,314,194 | $16,869,761 | 0.423 | $121.84 | $12 | 9.96 | 9.8% | farm
-  25 |     16-42 |    no | Valos (valos) | Monad | $106,328,133 | $16,470,797 | 0.318 | $124.55 | $12 | 4.30 | 9.6% | farm
-  26 |     15-41 |    no | Armitage by Wintermute (armitage-by-wintermute) | Ethereum | $103,480,212 | $16,238,902 | 0.341 | $126.17 | $12 | 4.96 | 9.5% | farm
-  27 |     15-45 |    no | Lofty (lofty) | Algorand | $101,135,900 | $16,045,715 | 0.827 | $127.55 | $12 | 25.72 | 9.4% | farm
-  28 |     18-47 |    no | Doppler Finance (doppler-finance) | Ripple | $93,316,487 | $15,385,354 | 0.520 | $132.22 | $8 | 7.47 | 6.1% | farm
-  29 |     16-45 |    no | Ember (ember) | Ethereum | $90,012,351 | $15,098,394 | 0.434 | $134.51 | $8 | 5.52 | 5.9% | farm
-  30 |     17-50 |    no | Keyrock (keyrock) | Arc | $83,070,632 | $14,478,628 | 0.305 | $139.77 | $8 | 1.88 | 5.7% | farm
-  31 |     18-49 |    no | Noble (noble) | Noble | $83,040,073 | $14,475,846 | 0.536 | $139.81 | $8 | 7.83 | 5.7% | farm
-  32 |     18-49 |    no | Tori Finance (tori-finance) | Ethereum | $77,392,441 | $13,953,022 | 0.329 | $144.58 | $8 | 2.28 | 5.5% | farm
-  33 |     20-57 |    no | infiniFi (infinifi) | Ethereum | $70,716,524 | $13,310,892 | 0.479 | $150.95 | $8 | 6.53 | 5.3% | farm
-  34 |     20-56 |    no | Axis (axis) | Ethereum | $70,145,354 | $13,254,634 | 0.309 | $151.56 | $8 | 1.95 | 5.3% | farm
-  35 |     22-58 |    no | Reti Pooling (reti-pooling) | Algorand | $65,254,391 | $12,763,631 | 0.529 | $156.86 | $8 | 7.67 | 5.1% | farm
-  36 |     23-58 |    no | Gami Labs (gami-labs) | Stellar | $63,109,489 | $12,542,772 | 0.338 | $159.42 | $8 | 2.44 | 5.0% | farm
-  37 |     25-62 |    no | Yuzu Money (yuzu-money) | Plasma | $57,346,091 | $11,930,868 | 0.412 | $166.87 | $8 | 5.00 | 4.8% | farm
-  38 |     25-70 |    no | Mezo Earn (mezo-earn) | Mezo | $53,638,061 | $11,521,534 | 0.344 | $172.26 | $8 | 2.93 | 4.6% | farm
-  39 |     25-67 |    no | Tulipa Capital (tulipa-capital) | Ethereum | $52,404,471 | $11,382,376 | 0.482 | $174.21 | $8 | 6.61 | 4.6% | farm
-  40 |     25-71 |    no | Firelight (firelight) | Flare | $51,272,081 | $11,253,251 | 0.402 | $176.00 | $8 | 4.03 | 4.5% | farm
-  41 |     26-72 |    no | Current (current) | Sui | $49,631,964 | $11,063,789 | 0.360 | $178.75 | $8 | 3.22 | 4.5% | farm
-  42 |     27-71 |    no | Project 0 (project-0) | Solana | $48,867,055 | $10,974,407 | 0.396 | $180.14 | $8 | 3.92 | 4.4% | farm
-  43 |     27-73 |    no | Arrakis Modular (arrakis-modular) | Ethereum | $48,488,073 | $10,929,874 | 0.566 | $180.81 | $8 | 8.51 | 4.4% | farm
-  44 |     27-73 |    no | Shift DeFi (shift-defi) | Ethereum | $47,599,147 | $10,824,762 | 0.295 | $182.38 | $8 | 1.72 | 4.4% | farm
-  45 |     29-76 |    no | Re7 Labs (re7-labs) | World Chain | $46,889,655 | $10,740,192 | 0.482 | $183.74 | $8 | 6.61 | 4.4% | farm
-  46 |     29-77 |    no | Vishwa (vishwa) | Bitcoin | $45,307,916 | $10,549,424 | 0.432 | $186.77 | $8 | 5.48 | 4.3% | farm
-  47 |     28-75 |    no | Exponent Yield Exchange (exponent-yield-exchange) | Solana | $45,177,163 | $10,533,513 | 0.525 | $186.98 | $8 | 7.57 | 4.3% | farm
-  48 |     31-82 |    no | Flux Finance (flux-finance) | Ethereum | $43,614,505 | $10,341,627 | 0.778 | $190.14 | $8 | 13.33 | 4.2% | farm
-  49 |     29-84 |    no | 3F (3f) | Ethereum | $40,368,186 | $9,932,191 | 0.340 | $197.36 | $8 | 2.46 | 4.1% | farm
-  50 |     33-83 |    no | UltraYield Curator (ultrayield-curator) | Ethereum | $40,359,035 | $9,931,015 | 0.420 | $197.34 | $8 | 5.19 | 4.1% | farm
-  51 |     33-87 |    no | Makina (makina) | Ethereum | $38,711,093 | $9,717,126 | 0.415 | $201.27 | $8 | 5.08 | 4.0% | farm
-  52 |     31-83 |    no | Noon (noon) | Ethereum | $38,329,220 | $9,666,945 | 0.525 | $202.32 | $8 | 7.57 | 4.0% | farm
-  53 |     36-91 |    no | Aegis YUSD (aegis-yusd) | Ethereum | $34,465,848 | $9,145,162 | 0.498 | $212.84 | $8 | 6.97 | 3.8% | farm
-  54 |     37-93 |    no | Project X (project-x) | Hyperliquid L1 | $34,354,598 | $9,129,733 | 0.459 | $213.10 | $8 | 6.09 | 3.8% | farm
-  55 |    36-101 |    no | Plasma One (plasma-one) | Plasma | $31,926,318 | $8,786,810 | 0.536 | $220.77 | $8 | 7.83 | 3.6% | farm
-  56 |     35-99 |    no | Felix Vaults (felix-vaults) | Hyperliquid L1 | $31,906,510 | $8,783,962 | 0.479 | $220.84 | $8 | 6.53 | 3.6% | farm
-  57 |     36-98 |    no | Plasma Saving Vaults (plasma-saving-vaults) | Plasma | $31,744,697 | $8,760,668 | 0.431 | $221.36 | $8 | 5.44 | 3.6% | farm
-  58 |    40-100 |    no | Mystic Finance Lending (mystic-finance-lending) | Flare | $30,236,632 | $8,540,783 | 0.499 | $226.51 | $8 | 6.98 | 3.5% | farm
-  59 |    40-109 |    no | Decibel (decibel) | Aptos | $29,253,135 | $8,394,550 | 0.372 | $230.09 | $8 | 3.46 | 3.5% | farm
-  60 |    42-106 |    no | Hylo Protocol (hylo-protocol) | Solana | $29,173,196 | $8,382,562 | 0.454 | $230.39 | $8 | 5.97 | 3.5% | farm
-  61 |    39-102 |    no | Origami Finance (origami-finance) | Ethereum | $28,834,258 | $8,331,557 | 0.628 | $231.69 | $8 | 9.94 | 3.5% | farm
-  62 |    41-109 |    no | Y10K Capital (y10k-capital) | Ethereum | $28,339,301 | $8,256,555 | 0.322 | $233.65 | $8 | 2.16 | 3.4% | farm
-  63 |    42-111 |    no | Drakewell (drakewell) | Arbitrum | $28,230,939 | $8,240,052 | 0.295 | $234.01 | $8 | 1.71 | 3.4% | farm
-  64 |    41-104 |    no | vfat.io (vfat.io) | Base | $28,071,625 | $8,215,734 | 0.628 | $234.65 | $8 | 9.93 | 3.4% | farm
-  65 |    44-105 |    no | Flowdesk (flowdesk) | Ethereum | $28,044,836 | $8,211,638 | 0.305 | $234.87 | $8 | 1.88 | 3.4% | farm
-  66 |    41-107 |    no | Anemoy Capital (anemoy-capital) | Ethereum | $27,927,845 | $8,193,730 | 0.547 | $235.36 | $8 | 8.08 | 3.4% | farm
-  67 |    42-107 |    no | marginfi Lending (marginfi-lending) | Solana | $27,713,022 | $8,160,752 | 0.776 | $236.11 | $8 | 13.29 | 3.4% | farm
-  68 |    41-108 |    no | XRPL DEX (xrpl-dex) | Ripple | $27,708,356 | $8,160,035 | 0.601 | $236.26 | $8 | 9.30 | 3.4% | farm
-  69 |    42-109 |    no | Templar Lending (templar-lending) | Stellar | $27,210,513 | $8,083,132 | 0.449 | $238.16 | $8 | 5.84 | 3.4% | farm
-  70 |    44-107 |    no | Bitlayer YBTC Family (bitlayer-ybtc-family) | Bitcoin | $27,174,703 | $8,077,574 | 0.554 | $238.35 | $8 | 8.25 | 3.4% | farm
-  71 |    44-111 |    no | Apex Omni (apex-omni) | Arbitrum | $26,834,758 | $8,024,642 | 0.611 | $239.78 | $8 | 9.55 | 3.3% | farm
-  72 |    44-109 |    no | Manta CeDeFi (manta-cedefi) | Manta | $26,526,263 | $7,976,329 | 0.625 | $241.21 | $8 | 9.85 | 3.3% | farm
-  73 |    46-115 |    no | Liminal Basis (liminal-basis) | Hyperliquid L1 | $25,662,087 | $7,839,543 | 0.455 | $245.02 | $8 | 6.00 | 3.3% | farm
-  74 |    48-116 |    no | Zoo Finance (zoo-finance) | Binance | $24,557,589 | $7,661,472 | 0.522 | $250.18 | $8 | 7.51 | 3.2% | farm
-  75 |    47-113 |    no | Lulo (lulo) | Solana | $24,457,058 | $7,645,076 | 0.592 | $250.67 | $8 | 9.10 | 3.2% | farm
-  76 |    46-121 |    no | Avant avETH (avant-aveth) | Ethereum | $23,890,230 | $7,552,019 | 0.420 | $253.42 | $8 | 5.19 | 3.2% | farm
-  77 |    49-123 |    no | GMX Solana (gmx-solana) | Solana | $22,620,052 | $7,339,584 | 0.385 | $260.23 | $8 | 3.70 | 3.1% | farm
-  78 |    53-122 |    no | Waterline (waterline) | Ethereum | $22,598,710 | $7,335,966 | 0.304 | $260.33 | $8 | 1.87 | 3.1% | farm
-  79 |    48-122 |    no | D2 Finance (d2-finance) | Hyperliquid L1 | $22,590,871 | $7,334,637 | 0.608 | $260.28 | $8 | 9.48 | 3.1% | farm
-  80 |    50-120 |    no | Phoenix Perp (phoenix-perp) | Solana | $22,522,562 | $7,323,046 | 0.361 | $260.79 | $8 | 3.24 | 3.1% | farm
-  81 |    49-123 |    no | August Digital (august-digital) | Monad | $22,373,995 | $7,297,778 | 0.305 | $261.52 | $8 | 1.88 | 3.1% | farm
-  82 |    50-125 |    no | Adrastea Validator (adrastea-validator) | Solana | $22,106,682 | $7,252,111 | 0.435 | $263.18 | $8 | 5.54 | 3.0% | farm
-  83 |    50-118 |    no | XION Finance (xion-finance) | XION | $22,019,898 | $7,237,228 | 0.461 | $263.59 | $8 | 6.13 | 3.0% | farm
-  84 |    51-122 |    no | Gamma Research (gamma-research) | Monad | $21,709,938 | $7,183,843 | 0.304 | $265.50 | $8 | 1.87 | 3.0% | farm
-  85 |    52-127 |    no | RISEx (risex) | RISE | $21,553,525 | $7,156,765 | 0.347 | $266.22 | $8 | 2.97 | 3.0% | farm
-  86 |    55-122 |    no | Neutral Trade (neutral-trade) | Solana | $21,380,669 | $7,126,731 | 0.541 | $267.34 | $8 | 7.96 | 3.0% | farm
-  87 |    55-128 |    no | Agua (agua) | Ethereum | $20,194,381 | $6,917,402 | 0.315 | $274.64 | $8 | 2.05 | 2.9% | farm
-  88 |    54-126 |    no | Chain Fusion (chain-fusion) | Bitcoin | $20,121,715 | $6,904,391 | 0.681 | $275.21 | $8 | 11.12 | 2.9% | farm
-  89 |    58-131 |    no | NEMO Trading (nemo-trading) | Ethereum | $20,088,275 | $6,898,396 | 0.299 | $275.52 | $8 | 1.78 | 2.9% | farm
-  90 |    56-129 |    no | BisonFi (bisonfi) | Solana | $20,001,683 | $6,882,850 | 0.307 | $276.00 | $8 | 1.92 | 2.9% | farm
-  91 |    54-130 |    no | Fira (fira) | Ethereum | $19,999,009 | $6,882,370 | 0.383 | $275.98 | $8 | 3.67 | 2.9% | farm
-  92 |    55-132 |    no | Native Credit Pool (native-credit-pool) | Morph | $19,086,720 | $6,716,576 | 0.625 | $282.32 | $8 | 9.85 | 2.8% | farm
-  93 |    55-136 |    no | Felix CDP (felix-cdp) | Hyperliquid L1 | $18,895,180 | $6,681,289 | 0.499 | $283.51 | $8 | 6.99 | 2.8% | farm
-  94 |    57-134 |    no | DeFindex (defindex) | Stellar | $18,508,985 | $6,609,618 | 0.378 | $286.54 | $8 | 3.56 | 2.8% | farm
-  95 |    57-134 |    no | UltraYield Vaults (ultrayield-vaults) | Ethereum | $18,404,824 | $6,590,166 | 0.421 | $287.25 | $8 | 5.22 | 2.8% | farm
-  96 |    60-130 |    no | RockSolid Network (rocksolid-network) | Ethereum | $18,161,180 | $6,544,458 | 0.415 | $289.02 | $8 | 5.08 | 2.8% | farm
-  97 |    57-138 |    no | Katana Pre-Launch (katana-pre-launch) | Ethereum | $17,633,413 | $6,444,432 | 0.469 | $293.00 | $8 | 6.31 | 2.7% | farm
-  98 |    61-135 |    no | Hyperbeat Earn (hyperbeat-earn) | Hyperliquid L1 | $17,615,173 | $6,440,950 | 0.491 | $293.17 | $8 | 6.81 | 2.7% | farm
-  99 |    66-139 |    no | CommunityV3 (communityv3) | Ethereum | $17,407,286 | $6,401,138 | 0.289 | $295.04 | $8 | 1.62 | 2.7% | farm
- 100 |    61-136 |    no | Perena Vaults (perena-vaults) | Solana | $17,232,534 | $6,367,496 | 0.394 | $296.21 | $8 | 3.87 | 2.7% | farm
- 101 |    63-141 |    no | Tempo Stablecoin Dex (tempo-stablecoin-dex) | Tempo | $17,043,713 | $6,330,961 | 0.359 | $297.97 | $8 | 3.21 | 2.7% | farm
- 102 |    64-140 |    no | Exponent Strategy Vaults (exponent-strategy-vaults) | Solana | $16,952,539 | $6,313,251 | 0.331 | $298.54 | $8 | 2.32 | 2.7% | farm
- 103 |    62-142 |    no | RIF ON CHAIN (rif-on-chain) | RSK | $16,676,100 | $6,259,274 | 0.673 | $300.96 | $8 | 10.95 | 2.7% | farm
- 104 |    66-140 |    no | Hakutora (hakutora) | Ethereum | $16,194,180 | $6,164,142 | 0.482 | $305.16 | $8 | 6.61 | 2.6% | farm
- 105 |    69-143 |    no | 9Summits (9summits) | Ethereum | $16,040,161 | $6,133,454 | 0.482 | $306.67 | $8 | 6.61 | 2.6% | farm
- 106 |    65-143 |    no | NUVA (nuva) | Provenance | $15,864,571 | $6,098,295 | 0.324 | $308.38 | $8 | 2.21 | 2.6% | farm
- 107 |    69-149 |    no | Agni Finance (agni-finance) | Mantle | $15,126,696 | $5,948,477 | 0.731 | $315.52 | $8 | 12.28 | 2.5% | farm
- 108 |    70-149 |    no | Strata Markets (strata-markets) | Ethereum | $14,899,908 | $5,901,732 | 0.423 | $317.66 | $8 | 5.26 | 2.5% | farm
- 109 |    73-144 |    no | Syntetika (syntetika) | Base | $14,612,979 | $5,842,100 | 0.309 | $320.48 | $8 | 1.96 | 2.5% | farm
- 110 |    77-150 |    no | Sygnum FIUSD Liquidity Fund (sygnum-fiusd-liquidity-fund) | zkSync Era | $14,194,453 | $5,754,108 | 0.577 | $324.99 | $8 | 8.76 | 2.5% | farm
- 111 |    77-146 |    no | Paimon (paimon) | Binance | $14,099,539 | $5,733,981 | 0.375 | $326.15 | $8 | 3.52 | 2.5% | farm
- 112 |    74-150 |    no | 3Jane Lending (3jane-lending) | Ethereum | $14,030,807 | $5,719,365 | 0.440 | $326.71 | $8 | 5.65 | 2.4% | farm
- 113 |    77-151 |    no | Estate Protocol (estate-protocol) | Arbitrum | $13,945,568 | $5,701,192 | 0.571 | $328.00 | $8 | 8.63 | 2.4% | farm
- 114 |    73-152 |    no | T3tris Finance (t3tris-finance) | Arbitrum | $13,863,510 | $5,683,647 | 0.329 | $328.88 | $8 | 2.28 | 2.4% | farm
- 115 |    75-154 |    no | Steer Protocol (steer-protocol) | Binance | $13,740,727 | $5,657,302 | 0.747 | $330.22 | $8 | 12.65 | 2.4% | farm
- 116 |    72-148 |    no | Syntropia (syntropia) | Ethereum | $13,588,961 | $5,624,582 | 0.423 | $332.17 | $8 | 5.27 | 2.4% | farm
- 117 |    77-154 |    no | Exponent Risk Tranching (exponent-risk-tranching) | Solana | $13,424,399 | $5,588,905 | 0.322 | $334.00 | $8 | 2.16 | 2.4% | farm
- 118 |    76-152 |    no | Stellar DEX (stellar-dex) | Stellar | $13,370,320 | $5,577,135 | 0.476 | $334.30 | $8 | 6.47 | 2.4% | farm
- 119 |    80-155 |    no | GrowiHF (growihf) | Hyperliquid L1 | $12,818,453 | $5,455,700 | 0.511 | $341.30 | $8 | 7.26 | 2.3% | farm
- 120 |    79-157 |    no | Goose (goose) | Binance | $12,798,539 | $5,451,272 | 0.557 | $341.56 | $8 | 8.31 | 2.3% | farm
- 121 |    77-155 |    no | Bucket CDP (bucket-cdp) | Sui | $12,689,880 | $5,427,051 | 0.736 | $343.26 | $8 | 12.39 | 2.3% | farm
- 122 |    79-157 |    no | STRATO CDP (strato-cdp) | Strato | $12,637,917 | $5,415,434 | 0.343 | $343.61 | $8 | 2.91 | 2.3% | farm
- 123 |    81-158 |    no | Theo Network thBill (theo-network-thbill) | Stable | $11,810,283 | $5,227,219 | 0.437 | $354.67 | $8 | 5.58 | 2.3% | farm
- 124 |    80-158 |    no | FstSwap (fstswap) | Binance | $11,751,516 | $5,213,619 | 0.816 | $355.56 | $8 | 14.21 | 2.3% | farm
- 125 |    91-165 |    no | BounceBit Prime (bouncebit-prime) | Binance | $11,443,356 | $5,141,763 | 0.413 | $360.46 | $8 | 5.04 | 2.2% | farm
- 126 |    87-161 |    no | Tessera V (tessera-v) | Solana | $11,128,196 | $5,067,313 | 0.306 | $365.47 | $8 | 1.90 | 2.2% | farm
- 127 |    88-165 |    no | Qearn (qearn) | Qubic | $10,991,952 | $5,034,816 | 0.507 | $367.08 | $8 | 7.16 | 2.2% | farm
- 128 |    91-163 |    no | YieldFi (yieldfi) | Ethereum | $10,760,030 | $4,979,053 | 0.536 | $371.12 | $8 | 7.83 | 2.2% | farm
- 129 |    91-167 |    no | Snuggle (snuggle) | Robinhood Chain | $10,681,820 | $4,960,119 | 0.377 | $372.47 | $8 | 3.54 | 2.1% | farm
- 130 |    92-164 |    no | Predict Fun (predict-fun) | Binance | $10,662,527 | $4,955,438 | 0.582 | $372.82 | $8 | 8.89 | 2.1% | farm
- 131 |    91-165 |    no | SharpByte Capital (sharpbyte-capital) | Monad | $10,649,873 | $4,952,366 | 0.304 | $373.29 | $8 | 1.87 | 2.1% | farm
- 132 |    86-166 |    no | TAU Labs (tau-labs) | Ethereum | $10,548,591 | $4,927,712 | 0.399 | $374.95 | $8 | 3.97 | 2.1% | farm
- 133 |    94-165 |    no | Kava Mint (kava-mint) | Kava | $10,497,149 | $4,915,147 | 0.536 | $375.42 | $8 | 7.83 | 2.1% | farm
- 134 |    96-168 |    no | Set Protocol (set-protocol) | Ethereum | $10,110,428 | $4,819,729 | 0.536 | $381.96 | $8 | 7.83 | 2.1% | farm
- 135 |    97-167 |    no | Reya Perps (reya-perps) | Reya Network | $9,800,082 | $4,741,887 | 0.593 | $388.06 | $8 | 9.14 | 2.1% | farm
- 136 |   100-167 |    no | SuperEarn (superearn) | Klaytn | $9,764,948 | $4,733,001 | 0.394 | $388.92 | $8 | 3.88 | 2.1% | farm
- 137 |    97-165 |    no | BIMA CDP (bima-cdp) | Bitcoin | $9,657,334 | $4,705,688 | 0.479 | $390.68 | $8 | 6.53 | 2.0% | farm
- 138 |    99-169 |    no | Abstract (abstract) | Ethereum | $9,383,801 | $4,635,601 | 0.536 | $396.35 | $8 | 7.83 | 2.0% | farm
- 139 |   101-169 |    no | Vena Finance (vena-finance) | Fluent | $9,223,143 | $4,593,980 | 0.341 | $399.61 | $8 | 2.49 | 2.0% | farm
- 140 |   104-169 |    no | Manifest Trade (manifest-trade) | Solana | $9,084,105 | $4,557,680 | 0.557 | $402.56 | $8 | 8.32 | 2.0% | farm
- 141 |   105-169 |    no | BEND (bend) | Berachain | $9,018,862 | $4,540,555 | 0.421 | $403.72 | $8 | 5.21 | 2.0% | farm
- 142 |   101-170 |    no | Binaryx Platform (binaryx-platform) | Polygon | $8,993,770 | $4,533,953 | 0.666 | $404.03 | $8 | 10.79 | 2.0% | farm
- 143 |   102-171 |    no | Vesu (vesu) | Starknet | $8,910,633 | $4,512,016 | 0.606 | $405.68 | $8 | 9.42 | 2.0% | farm
- 144 |   102-170 |    no | Byreal (byreal) | Solana | $8,878,040 | $4,503,389 | 0.466 | $406.73 | $8 | 6.23 | 2.0% | farm
- 145 |   107-174 |    no | Antarctic (antarctic) | Arbitrum | $8,365,056 | $4,365,558 | 0.409 | $418.80 | $8 | 4.17 | 1.9% | farm
- 146 |   107-172 |    no | MEV Capital (mev-capital) | Ethereum | $8,320,641 | $4,353,437 | 0.482 | $419.65 | $8 | 6.61 | 1.9% | farm
- 147 |   110-173 |    no | Valantis stHYPE Restaking (valantis-sthype-restaking) | Hyperliquid L1 | $8,193,911 | $4,318,681 | 0.285 | $422.39 | $8 | 1.56 | 1.9% | farm
- 148 |   109-174 |    no | Pangolins (pangolins) | Base | $8,184,353 | $4,316,049 | 0.304 | $423.16 | $8 | 1.87 | 1.9% | farm
- 149 |   110-172 |    no | Icarus CL (icarus-cl) | RISE | $8,023,861 | $4,271,637 | 0.309 | $427.16 | $8 | 1.95 | 1.9% | farm
- 150 |   116-174 |    no | SUBFROST (subfrost) | Bitcoin | $7,781,298 | $4,203,702 | 0.317 | $433.34 | $8 | 2.08 | 1.8% | farm
- 151 |   111-175 |    no | Block Analitica (block-analitica) | Base | $7,739,360 | $4,191,854 | 0.482 | $434.35 | $8 | 6.61 | 1.8% | farm
- 152 |   108-175 |    no | Stellar AMM (stellar-amm) | Stellar | $7,656,553 | $4,168,370 | 0.342 | $436.43 | $8 | 2.88 | 1.8% | farm
- 153 |   112-175 |    no | BULK (bulk) | Solana | $7,473,241 | $4,115,947 | 0.335 | $441.31 | $8 | 2.38 | 1.8% | farm
- 154 |   121-175 |    no | Katana DEX (katana-dex) | Ronin | $7,469,630 | $4,114,908 | 0.881 | $442.38 | $8 | 15.68 | 1.8% | farm
- 155 |   113-176 |    no | Anthias Labs (anthias-labs) | Base | $7,340,723 | $4,077,666 | 0.347 | $445.54 | $8 | 2.97 | 1.8% | farm
- 156 |   117-175 |    no | SyncSwap (syncswap) | zkSync Era | $7,266,961 | $4,056,215 | 0.766 | $448.08 | $8 | 13.08 | 1.8% | farm
- 157 |   113-175 |    no | MetalX Swap (metalx-swap) | Proton | $7,194,753 | $4,035,115 | 0.853 | $449.47 | $8 | 15.06 | 1.8% | farm
- 158 |   115-175 |    no | Defa By InvoiceMate (defa-by-invoicemate) | Stellar | $7,188,149 | $4,033,181 | 0.372 | $450.50 | $8 | 3.46 | 1.8% | farm
- 159 |   114-175 |    no | Monolith Market (monolith-market) | Ethereum | $7,156,099 | $4,023,779 | 0.346 | $450.71 | $8 | 2.96 | 1.8% | farm
- 160 |   117-176 |    no | Fluxion Network (fluxion-network) | Mantle | $7,128,833 | $4,015,765 | 0.392 | $452.34 | $8 | 3.85 | 1.8% | farm
- 161 |   120-176 |    no | Vault Street (vault-street) | Ethereum | $7,001,824 | $3,978,238 | 0.323 | $455.79 | $8 | 2.19 | 1.8% | farm
- 162 |   119-176 |    no | HertzFlow (hertzflow) | Binance | $6,937,718 | $3,959,174 | 0.305 | $457.53 | $8 | 1.89 | 1.7% | farm
- 163 |   120-176 |    no | Boros (boros) | Arbitrum | $6,838,100 | $3,929,381 | 0.451 | $460.73 | $8 | 5.89 | 1.7% | farm
- 164 |   119-176 |    no | TurboFlow Perps (turboflow-perps) | Binance | $6,664,850 | $3,877,068 | 0.415 | $466.88 | $8 | 5.08 | 1.7% | farm
- 165 |   125-177 |    no | Aftermath afLP (aftermath-aflp) | Sui | $6,451,190 | $3,811,651 | 0.362 | $473.21 | $8 | 3.26 | 1.7% | farm
- 166 |   120-176 |    no | Loopscale Curation (loopscale-curation) | Solana | $6,374,060 | $3,787,782 | 0.295 | $476.15 | $8 | 1.72 | 1.7% | farm
- 167 |   126-176 |    no | StableHodl (stablehodl) | Polygon | $6,358,544 | $3,782,963 | 0.469 | $477.03 | $8 | 6.30 | 1.7% | farm
- 168 |   128-177 |    no | Temple (temple) | Canton | $6,296,885 | $3,763,760 | 0.312 | $479.13 | $8 | 2.00 | 1.7% | farm
- 169 |   128-177 |    no | Granite (granite) | Stacks | $6,183,687 | $3,728,270 | 0.476 | $483.83 | $8 | 6.47 | 1.7% | farm
- 170 |   130-178 |    no | Swan DAO (swan-dao) | Ethereum | $6,142,072 | $3,715,145 | 0.281 | $485.27 | $8 | 1.49 | 1.6% | farm
- 171 |   130-177 |    no | BTCFi CDP (btcfi-cdp) | Bifrost Network | $6,039,993 | $3,682,769 | 0.636 | $489.00 | $8 | 10.12 | 1.6% | farm
- 172 |   134-177 |    no | Mezzanine (mezzanine) | Ethereum | $5,851,280 | $3,622,220 | 0.286 | $495.74 | $8 | 1.57 | 1.6% | farm
- 173 |   131-178 |    no | DAMM Capital (damm-capital) | Ethereum | $5,816,640 | $3,611,005 | 0.302 | $497.60 | $8 | 1.83 | 1.6% | farm
- 174 |   130-178 |    no | alphagrowth (alphagrowth) | Base | $5,798,353 | $3,605,071 | 0.428 | $498.49 | $8 | 5.38 | 1.6% | farm
- 175 |   133-178 |    no | Flying Tulip ftUSD (flying-tulip-ftusd) | Ethereum | $5,694,315 | $3,571,142 | 0.350 | $502.47 | $8 | 3.03 | 1.6% | farm
- 176 |   141-178 |    no | GoonFi (goonfi) | Solana | $5,227,088 | $3,414,982 | 0.305 | $524.68 | $8 | 1.89 | 1.5% | farm
- 177 |   136-178 |    no | Monarq (monarq) | Flare | $5,132,234 | $3,382,476 | 0.303 | $527.77 | $8 | 1.84 | 1.5% | farm
- 178 |   138-178 |    no | Nucleus (nucleus) | Plume Mainnet | $5,007,171 | $3,339,175 | 0.546 | $535.60 | $8 | 8.07 | 1.5% | farm
+   1 |       1-4 |    no | Steakhouse Financial (steakhouse-financial) | Base | $2,753,981,495 | $90,123,744 | 0.482 | $26.38 | $18 | -2.89 | 68.2% | DO NOT FARM
+   2 |       1-6 |    no | Gauntlet (gauntlet) | Base | $1,577,685,462 | $67,372,395 | 0.482 | $34.42 | $18 | -0.77 | 52.3% | DO NOT FARM
+   3 |       1-6 |    no | Veda (veda) | Ink | $1,563,415,482 | $67,053,449 | 0.518 | $34.57 | $18 | -0.05 | 52.1% | DO NOT FARM
+   4 |       1-8 |    no | USDD (usdd) | Tron | $1,055,793,606 | $54,623,215 | 0.509 | $41.70 | $18 | 1.77 | 43.2% | DO NOT FARM
+   5 |      3-12 |    no | Nonce Capital (nonce-capital) | Ethereum | $513,783,671 | $37,498,445 | 0.295 | $58.68 | $12 | 2.13 | 20.4% | farm
+   6 |      3-11 |    no | Upshift (upshift) | Ethereum | $499,083,733 | $36,934,236 | 0.549 | $59.50 | $12 | 11.29 | 20.2% | farm
+   7 |      4-17 |    no | Bittensor dTAO (bittensor-dtao) | Bittensor | $376,026,255 | $31,857,657 | 0.299 | $68.12 | $12 | 3.35 | 17.6% | farm
+   8 |      4-21 |    no | OnRe (onre) | Solana | $308,882,355 | $28,747,445 | 0.460 | $74.83 | $12 | 12.26 | 16.0% | farm
+   9 |      5-22 |    no | RockawayX (rockawayx) | Ethereum | $292,506,628 | $27,941,120 | 0.362 | $76.80 | $12 | 7.27 | 15.6% | farm
+  10 |      5-23 |    no | Symbiotic (symbiotic) | Ethereum | $253,923,299 | $25,951,316 | 0.617 | $82.17 | $12 | 21.17 | 14.6% | farm
+  11 |      6-25 |    no | OpenTrade (opentrade) | Avalanche | $241,501,527 | $25,280,348 | 0.548 | $84.16 | $12 | 18.65 | 14.3% | farm
+  12 |      7-27 |    no | Hyperithm (hyperithm) | Monad | $221,638,535 | $24,172,179 | 0.482 | $87.68 | $12 | 16.55 | 13.7% | farm
+  13 |      6-26 |    no | Lightning Network (lightning-network) | Bitcoin | $217,862,346 | $23,956,209 | 0.536 | $88.41 | $12 | 19.33 | 13.6% | farm
+  14 |      6-28 |    no | Plume Vaults (plume-vaults) | Ethereum | $211,537,977 | $23,590,455 | 0.564 | $89.66 | $12 | 21.10 | 13.4% | farm
+  15 |      7-27 |    no | K3 Capital (k3-capital) | Monad | $207,711,162 | $23,366,600 | 0.482 | $90.44 | $12 | 17.27 | 13.3% | farm
+  16 |      7-30 |    no | Hive Protocol (hive-protocol) | BSquared | $198,776,765 | $22,836,170 | 0.632 | $92.36 | $12 | 25.35 | 13.0% | farm
+  17 |      6-27 |    no | R25 (r25) | Pharos | $198,206,607 | $22,801,938 | 0.349 | $92.50 | $12 | 9.35 | 13.0% | farm
+  18 |      8-30 |    no | b14g (b14g) | Bitcoin | $173,941,404 | $21,298,616 | 0.543 | $98.45 | $12 | 22.63 | 12.2% | farm
+  19 |      9-33 |    no | Clearstar (clearstar) | Flare | $161,773,491 | $20,507,008 | 0.482 | $101.91 | $12 | 20.30 | 11.8% | farm
+  20 |     11-33 |    no | Saturn (saturn) | Ethereum | $154,313,682 | $20,007,570 | 0.356 | $104.24 | $12 | 11.59 | 11.5% | farm
+  21 |     10-34 |    no | Lagoon (lagoon) | Ethereum | $151,263,522 | $19,800,045 | 0.541 | $105.24 | $12 | 24.58 | 11.4% | farm
+  22 |     10-36 |    no | Curvance (curvance) | Monad | $136,345,059 | $18,754,898 | 0.407 | $110.60 | $12 | 15.20 | 10.9% | farm
+  23 |     12-38 |    no | Galaxy Curation (galaxy-curation) | Arc | $129,994,276 | $18,293,462 | 0.341 | $113.14 | $12 | 10.64 | 10.6% | farm
+  24 |     12-40 |    no | Tydro (tydro) | Ink | $111,314,194 | $16,869,761 | 0.423 | $121.84 | $12 | 21.61 | 9.8% | farm
+  25 |     16-42 |    no | Valos (valos) | Monad | $106,328,133 | $16,470,797 | 0.318 | $124.55 | $12 | 11.07 | 9.6% | farm
+  26 |     15-41 |    no | Armitage by Wintermute (armitage-by-wintermute) | Ethereum | $103,480,212 | $16,238,902 | 0.341 | $126.17 | $12 | 12.43 | 9.5% | farm
+  27 |     15-45 |    no | Lofty (lofty) | Algorand | $101,135,900 | $16,045,715 | 0.827 | $127.55 | $12 | 51.09 | 9.4% | farm
+  28 |     18-47 |    no | Doppler Finance (doppler-finance) | Ripple | $93,316,487 | $15,385,354 | 0.520 | $132.22 | $8 | 33.22 | 6.1% | farm
+  29 |     16-45 |    no | Ember (ember) | Ethereum | $90,012,351 | $15,098,394 | 0.434 | $134.51 | $8 | 27.56 | 5.9% | farm
+  30 |     17-50 |    no | Keyrock (keyrock) | Arc | $83,070,632 | $14,478,628 | 0.305 | $139.77 | $8 | 13.83 | 5.7% | farm
+  31 |     18-49 |    no | Noble (noble) | Noble | $83,040,073 | $14,475,846 | 0.536 | $139.81 | $8 | 36.57 | 5.7% | farm
+  32 |     18-49 |    no | Tori Finance (tori-finance) | Ethereum | $77,392,441 | $13,953,022 | 0.329 | $144.58 | $8 | 15.82 | 5.5% | farm
+  33 |     20-57 |    no | infiniFi (infinifi) | Ethereum | $70,716,524 | $13,310,892 | 0.479 | $150.95 | $8 | 35.14 | 5.3% | farm
+  34 |     20-56 |    no | Axis (axis) | Ethereum | $70,145,354 | $13,254,634 | 0.309 | $151.56 | $8 | 15.54 | 5.3% | farm
+  35 |     22-58 |    no | Reti Pooling (reti-pooling) | Algorand | $65,254,391 | $12,763,631 | 0.529 | $156.86 | $8 | 40.94 | 5.1% | farm
+  36 |     23-58 |    no | Gami Labs (gami-labs) | Stellar | $63,109,489 | $12,542,772 | 0.338 | $159.42 | $8 | 18.37 | 5.0% | farm
+  37 |     25-62 |    no | Yuzu Money (yuzu-money) | Plasma | $57,346,091 | $11,930,868 | 0.412 | $166.87 | $8 | 33.17 | 4.8% | farm
+  38 |     25-70 |    no | Mezo Earn (mezo-earn) | Mezo | $53,638,061 | $11,521,534 | 0.344 | $172.26 | $8 | 23.65 | 4.6% | farm
+  39 |     25-67 |    no | Tulipa Capital (tulipa-capital) | Ethereum | $52,404,471 | $11,382,376 | 0.482 | $174.21 | $8 | 41.53 | 4.6% | farm
+  40 |     25-71 |    no | Firelight (firelight) | Flare | $51,272,081 | $11,253,251 | 0.402 | $176.00 | $8 | 28.92 | 4.5% | farm
+  41 |     26-72 |    no | Current (current) | Sui | $49,631,964 | $11,063,789 | 0.360 | $178.75 | $8 | 25.95 | 4.5% | farm
+  42 |     27-71 |    no | Project 0 (project-0) | Solana | $48,867,055 | $10,974,407 | 0.396 | $180.14 | $8 | 29.21 | 4.4% | farm
+  43 |     27-73 |    no | Arrakis Modular (arrakis-modular) | Ethereum | $48,488,073 | $10,929,874 | 0.566 | $180.81 | $8 | 51.51 | 4.4% | farm
+  44 |     27-73 |    no | Shift DeFi (shift-defi) | Ethereum | $47,599,147 | $10,824,762 | 0.295 | $182.38 | $8 | 18.34 | 4.4% | farm
+  45 |     29-76 |    no | Re7 Labs (re7-labs) | World Chain | $46,889,655 | $10,740,192 | 0.482 | $183.74 | $8 | 44.04 | 4.4% | farm
+  46 |     29-77 |    no | Vishwa (vishwa) | Bitcoin | $45,307,916 | $10,549,424 | 0.432 | $186.77 | $8 | 39.77 | 4.3% | farm
+  47 |     28-75 |    no | Exponent Yield Exchange (exponent-yield-exchange) | Solana | $45,177,163 | $10,533,513 | 0.525 | $186.98 | $8 | 49.24 | 4.3% | farm
+  48 |     31-82 |    no | Flux Finance (flux-finance) | Ethereum | $43,614,505 | $10,341,627 | 0.778 | $190.14 | $8 | 76.42 | 4.2% | farm
+  49 |     29-84 |    no | 3F (3f) | Ethereum | $40,368,186 | $9,932,191 | 0.340 | $197.36 | $8 | 23.62 | 4.1% | farm
+  50 |     33-83 |    no | UltraYield Curator (ultrayield-curator) | Ethereum | $40,359,035 | $9,931,015 | 0.420 | $197.34 | $8 | 40.91 | 4.1% | farm
+  51 |     33-87 |    no | Makina (makina) | Ethereum | $38,711,093 | $9,717,126 | 0.415 | $201.27 | $8 | 41.30 | 4.0% | farm
+  52 |     31-83 |    no | Noon (noon) | Ethereum | $38,329,220 | $9,666,945 | 0.525 | $202.32 | $8 | 53.63 | 4.0% | farm
+  53 |     36-91 |    no | Aegis YUSD (aegis-yusd) | Ethereum | $34,465,848 | $9,145,162 | 0.498 | $212.84 | $8 | 53.57 | 3.8% | farm
+  54 |     37-93 |    no | Project X (project-x) | Hyperliquid L1 | $34,354,598 | $9,129,733 | 0.459 | $213.10 | $8 | 49.13 | 3.8% | farm
+  55 |    36-101 |    no | Plasma One (plasma-one) | Plasma | $31,926,318 | $8,786,810 | 0.536 | $220.77 | $8 | 60.27 | 3.6% | farm
+  56 |     35-99 |    no | Felix Vaults (felix-vaults) | Hyperliquid L1 | $31,906,510 | $8,783,962 | 0.479 | $220.84 | $8 | 53.43 | 3.6% | farm
+  57 |     36-98 |    no | Plasma Saving Vaults (plasma-saving-vaults) | Plasma | $31,744,697 | $8,760,668 | 0.431 | $221.36 | $8 | 47.75 | 3.6% | farm
+  58 |    40-100 |    no | Mystic Finance Lending (mystic-finance-lending) | Flare | $30,236,632 | $8,540,783 | 0.499 | $226.51 | $8 | 57.34 | 3.5% | farm
+  59 |    40-109 |    no | Decibel (decibel) | Aptos | $29,253,135 | $8,394,550 | 0.372 | $230.09 | $8 | 35.76 | 3.5% | farm
+  60 |    42-106 |    no | Hylo Protocol (hylo-protocol) | Solana | $29,173,196 | $8,382,562 | 0.454 | $230.39 | $8 | 52.82 | 3.5% | farm
+  61 |    39-102 |    no | Origami Finance (origami-finance) | Ethereum | $28,834,258 | $8,331,557 | 0.628 | $231.69 | $8 | 75.19 | 3.5% | farm
+  62 |    41-109 |    no | Y10K Capital (y10k-capital) | Ethereum | $28,339,301 | $8,256,555 | 0.322 | $233.65 | $8 | 26.86 | 3.4% | farm
+  63 |    42-111 |    no | Drakewell (drakewell) | Arbitrum | $28,230,939 | $8,240,052 | 0.295 | $234.01 | $8 | 24.37 | 3.4% | farm
+  64 |    41-104 |    no | vfat.io (vfat.io) | Base | $28,071,625 | $8,215,734 | 0.628 | $234.65 | $8 | 76.16 | 3.4% | farm
+  65 |    44-105 |    no | Flowdesk (flowdesk) | Ethereum | $28,044,836 | $8,211,638 | 0.305 | $234.87 | $8 | 25.42 | 3.4% | farm
+  66 |    41-107 |    no | Anemoy Capital (anemoy-capital) | Ethereum | $27,927,845 | $8,193,730 | 0.547 | $235.36 | $8 | 65.98 | 3.4% | farm
+  67 |    42-107 |    no | marginfi Lending (marginfi-lending) | Solana | $27,713,022 | $8,160,752 | 0.776 | $236.11 | $8 | 95.71 | 3.4% | farm
+  68 |    41-108 |    no | XRPL DEX (xrpl-dex) | Ripple | $27,708,356 | $8,160,035 | 0.601 | $236.26 | $8 | 73.18 | 3.4% | farm
+  69 |    42-109 |    no | Templar Lending (templar-lending) | Stellar | $27,210,513 | $8,083,132 | 0.449 | $238.16 | $8 | 54.02 | 3.4% | farm
+  70 |    44-107 |    no | Bitlayer YBTC Family (bitlayer-ybtc-family) | Bitcoin | $27,174,703 | $8,077,574 | 0.554 | $238.35 | $8 | 67.80 | 3.4% | farm
+  71 |    44-111 |    no | Apex Omni (apex-omni) | Arbitrum | $26,834,758 | $8,024,642 | 0.611 | $239.78 | $8 | 75.74 | 3.3% | farm
+  72 |    44-109 |    no | Manta CeDeFi (manta-cedefi) | Manta | $26,526,263 | $7,976,329 | 0.625 | $241.21 | $8 | 77.96 | 3.3% | farm
+  73 |    46-115 |    no | Liminal Basis (liminal-basis) | Hyperliquid L1 | $25,662,087 | $7,839,543 | 0.455 | $245.02 | $8 | 56.61 | 3.3% | farm
+  74 |    48-116 |    no | Zoo Finance (zoo-finance) | Binance | $24,557,589 | $7,661,472 | 0.522 | $250.18 | $8 | 66.97 | 3.2% | farm
+  75 |    47-113 |    no | Lulo (lulo) | Solana | $24,457,058 | $7,645,076 | 0.592 | $250.67 | $8 | 76.69 | 3.2% | farm
+  76 |    46-121 |    no | Avant avETH (avant-aveth) | Ethereum | $23,890,230 | $7,552,019 | 0.420 | $253.42 | $8 | 53.78 | 3.2% | farm
+  77 |    49-123 |    no | GMX Solana (gmx-solana) | Solana | $22,620,052 | $7,339,584 | 0.385 | $260.23 | $8 | 42.46 | 3.1% | farm
+  78 |    53-122 |    no | Waterline (waterline) | Ethereum | $22,598,710 | $7,335,966 | 0.304 | $260.33 | $8 | 28.49 | 3.1% | farm
+  79 |    48-122 |    no | D2 Finance (d2-finance) | Hyperliquid L1 | $22,590,871 | $7,334,637 | 0.608 | $260.28 | $8 | 82.15 | 3.1% | farm
+  80 |    50-120 |    no | Phoenix Perp (phoenix-perp) | Solana | $22,522,562 | $7,323,046 | 0.361 | $260.79 | $8 | 39.68 | 3.1% | farm
+  81 |    49-123 |    no | August Digital (august-digital) | Monad | $22,373,995 | $7,297,778 | 0.305 | $261.52 | $8 | 28.67 | 3.1% | farm
+  82 |    50-125 |    no | Adrastea Validator (adrastea-validator) | Solana | $22,106,682 | $7,252,111 | 0.435 | $263.18 | $8 | 58.22 | 3.0% | farm
+  83 |    50-118 |    no | XION Finance (xion-finance) | XION | $22,019,898 | $7,237,228 | 0.461 | $263.59 | $8 | 62.09 | 3.0% | farm
+  84 |    51-122 |    no | Gamma Research (gamma-research) | Monad | $21,709,938 | $7,183,843 | 0.304 | $265.50 | $8 | 29.12 | 3.0% | farm
+  85 |    52-127 |    no | RISEx (risex) | RISE | $21,553,525 | $7,156,765 | 0.347 | $266.22 | $8 | 38.83 | 3.0% | farm
+  86 |    55-122 |    no | Neutral Trade (neutral-trade) | Solana | $21,380,669 | $7,126,731 | 0.541 | $267.34 | $8 | 74.72 | 3.0% | farm
+  87 |    55-128 |    no | Agua (agua) | Ethereum | $20,194,381 | $6,917,402 | 0.315 | $274.64 | $8 | 31.40 | 2.9% | farm
+  88 |    54-126 |    no | Chain Fusion (chain-fusion) | Bitcoin | $20,121,715 | $6,904,391 | 0.681 | $275.21 | $8 | 97.98 | 2.9% | farm
+  89 |    58-131 |    no | NEMO Trading (nemo-trading) | Ethereum | $20,088,275 | $6,898,396 | 0.299 | $275.52 | $8 | 29.75 | 2.9% | farm
+  90 |    56-129 |    no | BisonFi (bisonfi) | Solana | $20,001,683 | $6,882,850 | 0.307 | $276.00 | $8 | 30.70 | 2.9% | farm
+  91 |    54-130 |    no | Fira (fira) | Ethereum | $19,999,009 | $6,882,370 | 0.383 | $275.98 | $8 | 45.06 | 2.9% | farm
+  92 |    55-132 |    no | Native Credit Pool (native-credit-pool) | Morph | $19,086,720 | $6,716,576 | 0.625 | $282.32 | $8 | 91.99 | 2.8% | farm
+  93 |    55-136 |    no | Felix CDP (felix-cdp) | Hyperliquid L1 | $18,895,180 | $6,681,289 | 0.499 | $283.51 | $8 | 72.94 | 2.8% | farm
+  94 |    57-134 |    no | DeFindex (defindex) | Stellar | $18,508,985 | $6,609,618 | 0.378 | $286.54 | $8 | 46.18 | 2.8% | farm
+  95 |    57-134 |    no | UltraYield Vaults (ultrayield-vaults) | Ethereum | $18,404,824 | $6,590,166 | 0.421 | $287.25 | $8 | 61.72 | 2.8% | farm
+  96 |    60-130 |    no | RockSolid Network (rocksolid-network) | Ethereum | $18,161,180 | $6,544,458 | 0.415 | $289.02 | $8 | 61.21 | 2.8% | farm
+  97 |    57-138 |    no | Katana Pre-Launch (katana-pre-launch) | Ethereum | $17,633,413 | $6,444,432 | 0.469 | $293.00 | $8 | 70.72 | 2.7% | farm
+  98 |    61-135 |    no | Hyperbeat Earn (hyperbeat-earn) | Hyperliquid L1 | $17,615,173 | $6,440,950 | 0.491 | $293.17 | $8 | 74.29 | 2.7% | farm
+  99 |    66-139 |    no | CommunityV3 (communityv3) | Ethereum | $17,407,286 | $6,401,138 | 0.289 | $295.04 | $8 | 30.90 | 2.7% | farm
+ 100 |    61-136 |    no | Perena Vaults (perena-vaults) | Solana | $17,232,534 | $6,367,496 | 0.394 | $296.21 | $8 | 50.04 | 2.7% | farm
+ 101 |    63-141 |    no | Tempo Stablecoin Dex (tempo-stablecoin-dex) | Tempo | $17,043,713 | $6,330,961 | 0.359 | $297.97 | $8 | 45.61 | 2.7% | farm
+ 102 |    64-140 |    no | Exponent Strategy Vaults (exponent-strategy-vaults) | Solana | $16,952,539 | $6,313,251 | 0.331 | $298.54 | $8 | 36.38 | 2.7% | farm
+ 103 |    62-142 |    no | RIF ON CHAIN (rif-on-chain) | RSK | $16,676,100 | $6,259,274 | 0.673 | $300.96 | $8 | 106.28 | 2.7% | farm
+ 104 |    66-140 |    no | Hakutora (hakutora) | Ethereum | $16,194,180 | $6,164,142 | 0.482 | $305.16 | $8 | 76.03 | 2.6% | farm
+ 105 |    69-143 |    no | 9Summits (9summits) | Ethereum | $16,040,161 | $6,133,454 | 0.482 | $306.67 | $8 | 76.43 | 2.6% | farm
+ 106 |    65-143 |    no | NUVA (nuva) | Provenance | $15,864,571 | $6,098,295 | 0.324 | $308.38 | $8 | 36.81 | 2.6% | farm
+ 107 |    69-149 |    no | Agni Finance (agni-finance) | Mantle | $15,126,696 | $5,948,477 | 0.731 | $315.52 | $8 | 121.73 | 2.5% | farm
+ 108 |    70-149 |    no | Strata Markets (strata-markets) | Ethereum | $14,899,908 | $5,901,732 | 0.423 | $317.66 | $8 | 69.06 | 2.5% | farm
+ 109 |    73-144 |    no | Syntetika (syntetika) | Base | $14,612,979 | $5,842,100 | 0.309 | $320.48 | $8 | 36.47 | 2.5% | farm
+ 110 |    77-150 |    no | Sygnum FIUSD Liquidity Fund (sygnum-fiusd-liquidity-fund) | zkSync Era | $14,194,453 | $5,754,108 | 0.577 | $324.99 | $8 | 98.02 | 2.5% | farm
+ 111 |    77-146 |    no | Paimon (paimon) | Binance | $14,099,539 | $5,733,981 | 0.375 | $326.15 | $8 | 52.73 | 2.5% | farm
+ 112 |    74-150 |    no | 3Jane Lending (3jane-lending) | Ethereum | $14,030,807 | $5,719,365 | 0.440 | $326.71 | $8 | 74.17 | 2.4% | farm
+ 113 |    77-151 |    no | Estate Protocol (estate-protocol) | Arbitrum | $13,945,568 | $5,701,192 | 0.571 | $328.00 | $8 | 97.99 | 2.4% | farm
+ 114 |    73-152 |    no | T3tris Finance (t3tris-finance) | Arbitrum | $13,863,510 | $5,683,647 | 0.329 | $328.88 | $8 | 40.03 | 2.4% | farm
+ 115 |    75-154 |    no | Steer Protocol (steer-protocol) | Binance | $13,740,727 | $5,657,302 | 0.747 | $330.22 | $8 | 130.50 | 2.4% | farm
+ 116 |    72-148 |    no | Syntropia (syntropia) | Ethereum | $13,588,961 | $5,624,582 | 0.423 | $332.17 | $8 | 72.49 | 2.4% | farm
+ 117 |    77-154 |    no | Exponent Risk Tranching (exponent-risk-tranching) | Solana | $13,424,399 | $5,588,905 | 0.322 | $334.00 | $8 | 39.76 | 2.4% | farm
+ 118 |    76-152 |    no | Stellar DEX (stellar-dex) | Stellar | $13,370,320 | $5,577,135 | 0.476 | $334.30 | $8 | 82.61 | 2.4% | farm
+ 119 |    80-155 |    no | GrowiHF (growihf) | Hyperliquid L1 | $12,818,453 | $5,455,700 | 0.511 | $341.30 | $8 | 90.86 | 2.3% | farm
+ 120 |    79-157 |    no | Goose (goose) | Binance | $12,798,539 | $5,451,272 | 0.557 | $341.56 | $8 | 99.57 | 2.3% | farm
+ 121 |    77-155 |    no | Bucket CDP (bucket-cdp) | Sui | $12,689,880 | $5,427,051 | 0.736 | $343.26 | $8 | 133.70 | 2.3% | farm
+ 122 |    79-157 |    no | STRATO CDP (strato-cdp) | Strato | $12,637,917 | $5,415,434 | 0.343 | $343.61 | $8 | 50.67 | 2.3% | farm
+ 123 |    81-158 |    no | Theo Network thBill (theo-network-thbill) | Stable | $11,810,283 | $5,227,219 | 0.437 | $354.67 | $8 | 80.36 | 2.3% | farm
+ 124 |    80-158 |    no | FstSwap (fstswap) | Binance | $11,751,516 | $5,213,619 | 0.816 | $355.56 | $8 | 154.16 | 2.3% | farm
+ 125 |    91-165 |    no | BounceBit Prime (bouncebit-prime) | Binance | $11,443,356 | $5,141,763 | 0.413 | $360.46 | $8 | 77.04 | 2.2% | farm
+ 126 |    87-161 |    no | Tessera V (tessera-v) | Solana | $11,128,196 | $5,067,313 | 0.306 | $365.47 | $8 | 41.54 | 2.2% | farm
+ 127 |    88-165 |    no | Qearn (qearn) | Qubic | $10,991,952 | $5,034,816 | 0.507 | $367.08 | $8 | 97.25 | 2.2% | farm
+ 128 |    91-163 |    no | YieldFi (yieldfi) | Ethereum | $10,760,030 | $4,979,053 | 0.536 | $371.12 | $8 | 104.29 | 2.2% | farm
+ 129 |    91-167 |    no | Snuggle (snuggle) | Robinhood Chain | $10,681,820 | $4,960,119 | 0.377 | $372.47 | $8 | 60.94 | 2.1% | farm
+ 130 |    92-164 |    no | Predict Fun (predict-fun) | Binance | $10,662,527 | $4,955,438 | 0.582 | $372.82 | $8 | 114.29 | 2.1% | farm
+ 131 |    91-165 |    no | SharpByte Capital (sharpbyte-capital) | Monad | $10,649,873 | $4,952,366 | 0.304 | $373.29 | $8 | 42.24 | 2.1% | farm
+ 132 |    86-166 |    no | TAU Labs (tau-labs) | Ethereum | $10,548,591 | $4,927,712 | 0.399 | $374.95 | $8 | 65.25 | 2.1% | farm
+ 133 |    94-165 |    no | Kava Mint (kava-mint) | Kava | $10,497,149 | $4,915,147 | 0.536 | $375.42 | $8 | 105.56 | 2.1% | farm
+ 134 |    96-168 |    no | Set Protocol (set-protocol) | Ethereum | $10,110,428 | $4,819,729 | 0.536 | $381.96 | $8 | 107.47 | 2.1% | farm
+ 135 |    97-167 |    no | Reya Perps (reya-perps) | Reya Network | $9,800,082 | $4,741,887 | 0.593 | $388.06 | $8 | 121.45 | 2.1% | farm
+ 136 |   100-167 |    no | SuperEarn (superearn) | Klaytn | $9,764,948 | $4,733,001 | 0.394 | $388.92 | $8 | 66.93 | 2.1% | farm
+ 137 |    97-165 |    no | BIMA CDP (bima-cdp) | Bitcoin | $9,657,334 | $4,705,688 | 0.479 | $390.68 | $8 | 97.88 | 2.0% | farm
+ 138 |    99-169 |    no | Abstract (abstract) | Ethereum | $9,383,801 | $4,635,601 | 0.536 | $396.35 | $8 | 111.68 | 2.0% | farm
+ 139 |   101-169 |    no | Vena Finance (vena-finance) | Fluent | $9,223,143 | $4,593,980 | 0.341 | $399.61 | $8 | 51.38 | 2.0% | farm
+ 140 |   104-169 |    no | Manifest Trade (manifest-trade) | Solana | $9,084,105 | $4,557,680 | 0.557 | $402.56 | $8 | 118.22 | 2.0% | farm
+ 141 |   105-169 |    no | BEND (bend) | Berachain | $9,018,862 | $4,540,555 | 0.421 | $403.72 | $8 | 88.44 | 2.0% | farm
+ 142 |   101-170 |    no | Binaryx Platform (binaryx-platform) | Polygon | $8,993,770 | $4,533,953 | 0.666 | $404.03 | $8 | 142.61 | 2.0% | farm
+ 143 |   102-171 |    no | Vesu (vesu) | Starknet | $8,910,633 | $4,512,016 | 0.606 | $405.68 | $8 | 129.89 | 2.0% | farm
+ 144 |   102-170 |    no | Byreal (byreal) | Solana | $8,878,040 | $4,503,389 | 0.466 | $406.73 | $8 | 99.15 | 2.0% | farm
+ 145 |   107-174 |    no | Antarctic (antarctic) | Arbitrum | $8,365,056 | $4,365,558 | 0.409 | $418.80 | $8 | 75.33 | 1.9% | farm
+ 146 |   107-172 |    no | MEV Capital (mev-capital) | Ethereum | $8,320,641 | $4,353,437 | 0.482 | $419.65 | $8 | 106.20 | 1.9% | farm
+ 147 |   110-173 |    no | Valantis stHYPE Restaking (valantis-sthype-restaking) | Hyperliquid L1 | $8,193,911 | $4,318,681 | 0.285 | $422.39 | $8 | 45.01 | 1.9% | farm
+ 148 |   109-174 |    no | Pangolins (pangolins) | Base | $8,184,353 | $4,316,049 | 0.304 | $423.16 | $8 | 48.26 | 1.9% | farm
+ 149 |   110-172 |    no | Icarus CL (icarus-cl) | RISE | $8,023,861 | $4,271,637 | 0.309 | $427.16 | $8 | 49.56 | 1.9% | farm
+ 150 |   116-174 |    no | SUBFROST (subfrost) | Bitcoin | $7,781,298 | $4,203,702 | 0.317 | $433.34 | $8 | 51.70 | 1.8% | farm
+ 151 |   111-175 |    no | Block Analitica (block-analitica) | Base | $7,739,360 | $4,191,854 | 0.482 | $434.35 | $8 | 110.07 | 1.8% | farm
+ 152 |   108-175 |    no | Stellar AMM (stellar-amm) | Stellar | $7,656,553 | $4,168,370 | 0.342 | $436.43 | $8 | 65.14 | 1.8% | farm
+ 153 |   112-175 |    no | BULK (bulk) | Solana | $7,473,241 | $4,115,947 | 0.335 | $441.31 | $8 | 55.88 | 1.8% | farm
+ 154 |   121-175 |    no | Katana DEX (katana-dex) | Ronin | $7,469,630 | $4,114,908 | 0.881 | $442.38 | $8 | 208.49 | 1.8% | farm
+ 155 |   113-176 |    no | Anthias Labs (anthias-labs) | Base | $7,340,723 | $4,077,666 | 0.347 | $445.54 | $8 | 67.54 | 1.8% | farm
+ 156 |   117-175 |    no | SyncSwap (syncswap) | zkSync Era | $7,266,961 | $4,056,215 | 0.766 | $448.08 | $8 | 183.27 | 1.8% | farm
+ 157 |   113-175 |    no | MetalX Swap (metalx-swap) | Proton | $7,194,753 | $4,035,115 | 0.853 | $449.47 | $8 | 205.19 | 1.8% | farm
+ 158 |   115-175 |    no | Defa By InvoiceMate (defa-by-invoicemate) | Stellar | $7,188,149 | $4,033,181 | 0.372 | $450.50 | $8 | 73.62 | 1.8% | farm
+ 159 |   114-175 |    no | Monolith Market (monolith-market) | Ethereum | $7,156,099 | $4,023,779 | 0.346 | $450.71 | $8 | 68.22 | 1.8% | farm
+ 160 |   117-176 |    no | Fluxion Network (fluxion-network) | Mantle | $7,128,833 | $4,015,765 | 0.392 | $452.34 | $8 | 78.12 | 1.8% | farm
+ 161 |   120-176 |    no | Vault Street (vault-street) | Ethereum | $7,001,824 | $3,978,238 | 0.323 | $455.79 | $8 | 55.75 | 1.8% | farm
+ 162 |   119-176 |    no | HertzFlow (hertzflow) | Binance | $6,937,718 | $3,959,174 | 0.305 | $457.53 | $8 | 52.68 | 1.7% | farm
+ 163 |   120-176 |    no | Boros (boros) | Arbitrum | $6,838,100 | $3,929,381 | 0.451 | $460.73 | $8 | 109.09 | 1.7% | farm
+ 164 |   119-176 |    no | TurboFlow Perps (turboflow-perps) | Binance | $6,664,850 | $3,877,068 | 0.415 | $466.88 | $8 | 101.57 | 1.7% | farm
+ 165 |   125-177 |    no | Aftermath afLP (aftermath-aflp) | Sui | $6,451,190 | $3,811,651 | 0.362 | $473.21 | $8 | 75.16 | 1.7% | farm
+ 166 |   120-176 |    no | Loopscale Curation (loopscale-curation) | Solana | $6,374,060 | $3,787,782 | 0.295 | $476.15 | $8 | 53.03 | 1.7% | farm
+ 167 |   126-176 |    no | StableHodl (stablehodl) | Polygon | $6,358,544 | $3,782,963 | 0.469 | $477.03 | $8 | 117.78 | 1.7% | farm
+ 168 |   128-177 |    no | Temple (temple) | Canton | $6,296,885 | $3,763,760 | 0.312 | $479.13 | $8 | 56.64 | 1.7% | farm
+ 169 |   128-177 |    no | Granite (granite) | Stacks | $6,183,687 | $3,728,270 | 0.476 | $483.83 | $8 | 121.52 | 1.7% | farm
+ 170 |   130-178 |    no | Swan DAO (swan-dao) | Ethereum | $6,142,072 | $3,715,145 | 0.281 | $485.27 | $8 | 51.37 | 1.6% | farm
+ 171 |   130-177 |    no | BTCFi CDP (btcfi-cdp) | Bifrost Network | $6,039,993 | $3,682,769 | 0.636 | $489.00 | $8 | 165.64 | 1.6% | farm
+ 172 |   134-177 |    no | Mezzanine (mezzanine) | Ethereum | $5,851,280 | $3,622,220 | 0.286 | $495.74 | $8 | 53.58 | 1.6% | farm
+ 173 |   131-178 |    no | DAMM Capital (damm-capital) | Ethereum | $5,816,640 | $3,611,005 | 0.302 | $497.60 | $8 | 56.90 | 1.6% | farm
+ 174 |   130-178 |    no | alphagrowth (alphagrowth) | Base | $5,798,353 | $3,605,071 | 0.428 | $498.49 | $8 | 112.26 | 1.6% | farm
+ 175 |   133-178 |    no | Flying Tulip ftUSD (flying-tulip-ftusd) | Ethereum | $5,694,315 | $3,571,142 | 0.350 | $502.47 | $8 | 77.32 | 1.6% | farm
+ 176 |   141-178 |    no | GoonFi (goonfi) | Solana | $5,227,088 | $3,414,982 | 0.305 | $524.68 | $8 | 60.89 | 1.5% | farm
+ 177 |   136-178 |    no | Monarq (monarq) | Flare | $5,132,234 | $3,382,476 | 0.303 | $527.77 | $8 | 60.69 | 1.5% | farm
+ 178 |   138-178 |    no | Nucleus (nucleus) | Plume Mainnet | $5,007,171 | $3,339,175 | 0.546 | $535.60 | $8 | 155.49 | 1.5% | farm
 
 Ordering resolved for 0 of 178 rows (0.0%); median range 65 places.
 Head: 4 rows' ranges reach rank 1; the head is settled out to place 0.
@@ -188,7 +188,7 @@ Decade-band boundaries the resamples settle: 6 of 16.
 4 rows have a range that reaches rank 1, so the very top is a set, not a single name. No row's interval clears every rival's range, so not even the top place is settled on its own. Below that head, 0 of 178 rows (0%) hold a range that clears the row above them, and the median range is 65 places wide: adjacent rows on this snapshot are near-ties, and their exact order is a coin flip. Read each row's range, not its rank.
 6 of 16 boundaries between the 17 decade bands of implied value are settled at the 95% level over 400 resamples.
 
-FARM VERDICT: 0 of 178 rows are marked DO NOT FARM; 178 clear their own gas.
+FARM VERDICT: 4 of 178 rows are marked DO NOT FARM; 174 clear their own gas.
 The do-not-farm rows are the largest protocols on the board: their implied pool is split over tens of
 thousands of qualifying accounts, so one test position is too small a slice to pay for the gas.
 

@@ -8,7 +8,7 @@
   if (R.row_keys && R.dict) {
     var K = R.row_keys, D = R.dict;
     // Only c, x and ar hold interned prose indices; every other column is a plain number, so
-    // mapping D[v] for those would collide with dict indices (e.g. rank 1 would become "Base").
+    // mapping D[v] for those would collide with dict indices (a rank of 1 would become a chain).
     var PROSE = { c: 1, x: 1, ar: 1 };
     var P = window.RADAR_PROSE || {};
     R.rows = R.rows.map(function (a) {
