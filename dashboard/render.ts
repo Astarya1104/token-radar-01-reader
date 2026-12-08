@@ -84,15 +84,20 @@ export function indexHtml(radar: Radar): string {
   // ----------------------------------------------------------------------------------------------
   push(`<section class="panel" id="headline">
   <h2>The headline</h2>
+  <p class="lede"><b>What this radar does.</b> It accounts for every one of the snapshot's ${R.counts.protocols}
+  protocols, carries all ${R.counts.watchlist} watchlist protocols on the board, ranks the ${R.counts.board} pre-token
+  protocols by an implied launch value read off the snapshot's own figures, and costs how to farm each one:
+  ${R.resolution.farm_worth_it} of ${R.counts.board} rows pay for their own gas. Each row's rank carries the range it
+  really has, and the value model, the peer odds and the farm cost are all on this page, fitted and stated.</p>
   <div class="kpis">
-    ${kpi(`${R.resolution.resolved} / ${R.resolution.rows}`, 'rows whose rank range clears the row above')}
-    ${kpi(`${R.resolution.bands_settled} / ${R.resolution.band_boundaries}`, 'decade-band boundaries the resamples settle')}
-    ${kpi(String(R.resolution.do_not_farm), 'rows the radar says do NOT farm')}
-    ${kpi(String(R.resolution.farm_worth_it), 'rows whose farm plan pays for its gas')}
-    ${kpi(R.odds.design_a.auc.toFixed(3), 'peer-odds AUC, held-out Design A')}
-    ${kpi(R.odds.design_b.auc.toFixed(3), 'peer-odds AUC, held-out Design B')}
-    ${kpi(`${(R.odds.bootstrap.low * 1000 | 0) / 1000}–${(R.odds.bootstrap.high * 1000 | 0) / 1000}`, 'bootstrap 90% interval on the AUC')}
-    ${kpi(String(R.range_draws), 'bootstrap resamples behind every rank range')}
+    ${kpi(`${R.counts.watchlist} / ${R.counts.watchlist}`, 'watchlist protocols on the board — the floor, covered in full')}
+    ${kpi(String(R.counts.board), 'pre-token protocols ranked by a stated implied value')}
+    ${kpi(`${R.resolution.farm_worth_it} / ${R.counts.board}`, 'rows whose farm plan pays for its own gas')}
+    ${kpi(String(R.counts.protocols), 'protocols in the snapshot, every one accounted for in the ledger')}
+    ${kpi(String(R.anchor.n), 'protocols that already trade: the value curve is fitted on all of them')}
+    ${kpi(R.anchor.exponent.toFixed(4), 'fitted exponent: log10(value) = a + b x log10(TVL)')}
+    ${kpi(R.odds.terms.join(', '), 'the odds term both held-out designs keep')}
+    ${kpi(`${R.resolution.bands_settled} / ${R.resolution.band_boundaries}`, 'decade-band boundaries the same resamples settle')}
   </div>
   <p class="lede"><b>Read the ranges, not the ranks.</b> ${esc(R.resolution.sentence)}</p>
   <p class="lede">On the farm economics the board is blunt: <b>${R.resolution.do_not_farm} of ${R.counts.board} rows are marked
