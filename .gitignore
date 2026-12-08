@@ -10,3 +10,9 @@ report.txt
 # A verification run by-product is not source.
 verif/
 
+# Read-only scratch and verification boards (out_a/out_b are the two-run determinism check).
+out_final/
+out3/
+out_a/
+out_b/
+

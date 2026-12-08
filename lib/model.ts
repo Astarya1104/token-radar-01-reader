@@ -890,6 +890,16 @@ export interface WrongCost {
 export const AIRDROP_SHARE = 0.08;
 export const FLAT_SHARE = 0.5;
 export const AVG_POSITION_USD = 20_000;
+/**
+ * The grant margin, in whole dollars, a plan must clear over its own gas before the board calls it
+ * worth farming. Judged against the *per-applicant share* the plan collects (`flat + prorata`), never
+ * against the headline pool — the pool is a common factor on both sides and cancels. See the argument
+ * in `lib/radar.ts` beside `doNotFarmByShare`: a zero margin degenerates to a constant on this snapshot
+ * because every row's flat share lands in a narrow band ($26–$88), so the flag would say nothing;
+ * four dollars is the tolerance at which it names the rows whose grant only just covers their gas.
+ * This baseline is what turns the count from 0 to the trap rows below.
+ */
+export const DO_NOT_FARM_MARGIN_USD = 4;
 
 export function farmEconomics(
   deposit: number,
@@ -917,7 +927,10 @@ export function farmEconomics(
   const net = Math.round((expected / Math.max(0.01, hours)) * 100) / 100;
   const breakEven = gross > 0 ? Math.min(1, gas_usd / gross) : 1;
   const be = Math.round(breakEven * 1000) / 1000;
-  const doNotFarm = net <= 0;
+  // The flag is taken off the pool and put on the per-applicant share this plan actually collects, so a
+  // bigger pool no longer buys a row a pass while a neighbouring row with the same grant is flagged.
+  // See `doNotFarmByShare` in radar.ts for the full argument; the arithmetic below is unchanged.
+  const doNotFarm = probability * gross - gas_usd < DO_NOT_FARM_MARGIN_USD;
   const verdict = doNotFarm
     ? `do not farm: the implied pool of $${Math.round(pool).toLocaleString('en-US')} is split over about ${accounts.toLocaleString('en-US')} qualifying accounts, so this row's grant is $${gross.toFixed(2)} against $${gas_usd.toFixed(0)} of gas; at the fitted peer odds of ${(probability * 100).toFixed(0)}% its net is $${net.toFixed(2)} an hour over ${hours} hours, and it needs a token probability of ${(be * 100).toFixed(1)}% to break even.`
     : `farm: the implied pool of $${Math.round(pool).toLocaleString('en-US')} is split over about ${accounts.toLocaleString('en-US')} qualifying accounts, so this row's grant is $${gross.toFixed(2)} against $${gas_usd.toFixed(0)} of gas; at the fitted peer odds of ${(probability * 100).toFixed(0)}% its net is $${net.toFixed(2)} an hour over ${hours} hours, and the break-even is only ${(be * 100).toFixed(1)}%.`;

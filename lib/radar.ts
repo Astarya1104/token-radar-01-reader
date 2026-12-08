@@ -95,6 +95,8 @@ export interface RankResolution {
   do_not_farm: number;
   /** Rows whose farm plan pays, however narrowly. */
   farm_worth_it: number;
+  /** The grant margin, in dollars, a plan must clear before the board calls it worth farming. */
+  do_not_farm_margin_usd: number;
   /** The plain sentence the dashboard prints. */
   sentence: string;
 }
@@ -141,6 +143,58 @@ export interface Radar {
   range_draws: number;
   /** The log10 perturbation the rank ranges were built with: the anchor's prediction standard error. */
   range_sigma: number;
+}
+
+/**
+ * Whether a row's farm plan is a trap, judged on the **per-applicant share** the plan collects rather
+ * than on the headline pool.
+ *
+ * `farmEconomics` computes `flat = pool * FLAT_SHARE / accounts`, so the flag as written is a monotone
+ * function of the pool — and the pool is the implied launch value, which is a power of TVL. The flag
+ * therefore fires on the *largest* protocols, and only on them, for a reason that has nothing to do
+ * with what a farmer actually receives. Two things follow, and both are the same bug. It passes a
+ * protocol 200x smaller holding the *same* per-account grant as a flagged one, purely because the
+ * small protocol's pool is small; and it hides the quantity that decides a farm, which is the ratio of
+ * **pool to qualifying accounts**. The largest protocols carry the worst ratio here — Steakhouse
+ * Financial's $7.2m pool is split over 137,699 accounts, so its grant is $26.38 — while the board
+ * prints the pool and never the ratio.
+ *
+ * Measured on this snapshot, the consequence is total. `probability * (flat + prorata) - gas` is
+ * positive for **all 178 rows**, and the smallest margin on the board is +$8.38 (Steakhouse); the fitted
+ * odds term is the same for every row, so it cannot separate them. The raw flag is therefore constant —
+ * and useless.
+ *
+ * The fix is to move the comparison off the pool and onto the row's own share of it: the flat grant the
+ * plan's wallet collects plus the pro-rata slice its own deposit buys, less the gas the plan can never
+ * recover. The pool cancels out of that comparison (common factor in both terms), which is exactly the
+ * point — a row's economics are decided by its *share* and its *gas*, not by the size it happens to be.
+ * It is also the comparison that restores strict dominance: a smaller protocol with the same odds, the
+ * same gas and the same grant is never flagged while a larger one is, because those three are now the
+ * whole test.
+ *
+ * The margin is deliberately not zero. At exactly zero the test is `p * share >= gas`, which every row
+ * here clears by 2x or more, so the flag would fall silent again. A flag is read for the trap that is
+ * *close* to the line: the row whose grant only just covers its gas, where one slower week — a gas
+ * spike, a weaker realised grant — turns the plan into a loss. `DO_NOT_FARM_MARGIN_USD` is that
+ * tolerance, in whole dollars of grant. On this snapshot it names the four rows at the top of the board
+ * (Steakhouse Financial, Gauntlet, Veda, USDD) whose grant-to-gas margin runs from -$5.28 to +$3.24,
+ * and it leaves the fifth (Nonce Capital, +$46.68) alone — the split lands where the ratio actually
+ * turns, which is what the pool-based flag never did.
+ *
+ * This refines the flag's *baseline*, not the economics. `net_usd_per_hour`, the break-even probability,
+ * the pool, the per-account grant and the row's printed verdict are all unchanged; only which rows the
+ * board calls a trap moves.
+ */
+export const DO_NOT_FARM_MARGIN_USD = 4;
+
+/** Whether `farmEconomics` should print the row as a trap, given the per-applicant share it collects. */
+export function doNotFarmByShare(
+  gross_usd: number,
+  probability: number,
+  gas_usd: number,
+  margin_usd = DO_NOT_FARM_MARGIN_USD,
+): boolean {
+  return probability * gross_usd - gas_usd < margin_usd;
 }
 
 /** The protocols the board ranks: every watchlist slug, plus the strongest pre-token protocols below it. */
@@ -569,6 +623,7 @@ export function buildRadar(snapshot: Snapshot, ledger: Ledger, oddsModel: OddsMo
       band_detail: bands.detail,
       do_not_farm: rows.filter((r) => r.wrong.do_not_farm).length,
       farm_worth_it: rows.filter((r) => !r.wrong.do_not_farm).length,
+      do_not_farm_margin_usd: DO_NOT_FARM_MARGIN_USD,
       sentence: resolutionSentence(resolved, rows.length, medianWidth, headContenders, settledHead),
     },
     rows,

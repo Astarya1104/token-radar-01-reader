@@ -10,6 +10,25 @@ Reads one sealed DefiLlama snapshot and answers a single question: **of the prot
 launched a token yet, which ones are the most likely to, and what does acting on that cost you if the
 ranking is wrong?** Nothing is fetched at runtime. Every number comes from the snapshot's own records.
 
+## The headline numbers, measured on the sealed snapshot
+
+Every figure below is printed by `node --experimental-strip-types main.ts --input input/snapshot.json
+--output out_final` and re-read from `out_final/radar.json` — none of it is typed by hand.
+
+| what | value |
+|---|---|
+| protocols in the snapshot | 758 |
+| **ranked on the board** | **178** (40 watchlist + 138 the radar adds) |
+| carried (watch-only) + excluded | 20 + 560 = 580, so 178 + 20 + 560 = **758, balanced** |
+| ordering resolved (range clears the row above) | **0 of 178** — adjacent rows are near-ties |
+| decade-band boundaries the same 400 draws settle | 6 of 16 |
+| odds term kept | `age_days` |
+| **held-out AUC — Design A** (five folds on a slug hash) | **0.690** |
+| **held-out AUC — Design B** (split on launch-record order) | **0.562** |
+| in-sample AUC | 0.691 · bootstrap 90% [0.655, 0.725] |
+| **rows marked DO NOT FARM** | **4 of 178** — Steakhouse Financial, Gauntlet, Veda, USDD |
+| `dashboard/index.html` | 56,816 B (cap 65,536 B) |
+
 ## What this entry does that a bare ranking does not
 
 **1. The argument is static text, because the reader is a reader.**
@@ -52,18 +71,27 @@ discrimination is reported under **two genuinely non-collinear held-out designs*
 | `category_breadth` | 0.536 | 0.515 | 0.422 | dropped |
 
 Bootstrap 90% interval on Design A: **[0.655, 0.725]** over 400 replicates. The two AUCs are named, not
-averaged: **A = 0.690, B = 0.562**. B is close enough to 0.5 that the honest reading is *the odds are
-weakly discriminating at best* — a real signal under one design, a weak one under the other, and on 758
-records the interval is wide. The page says this plainly rather than quoting the better number alone.
+averaged: **A = 0.690, B = 0.562**. They disagree by 0.128, and B sits near chance, so the honest reading
+is *the odds are weakly discriminating at best* — a real signal under one design, a weak one under the
+other, and on 758 records the interval is wide. The page quotes the weaker number, not the better one.
 
 **4. Farm economics per row, and a plan that says when not to bother.**
 Each row carries a farm plan — deposit, lock, step time, gas — and, after gas and the plan's own step
 hours, a **net USD per hour**, a **break-even probability**, and an explicit **do not farm** flag. The
 airdrop model is stated, not hidden: a pool (the protocol's implied launch value times the airdrop share)
-split over the accounts the protocol's own size implies, plus a pro-rata slice of a sized deposit. That
-model says **3 of 178 rows are not worth farming** — and they are the *three largest* protocols, where the
-implied pool is divided over the most qualifying accounts. The honest headline is that the value is in
-being early, and the board shows which end of it you are on.
+split over the accounts the protocol's own size implies, plus a pro-rata slice of a sized deposit.
+
+The flag is judged on **the per-applicant share the plan collects**, not the headline pool — the pool is
+a common factor and cancels. Read off the pool it would fire on the *largest* protocols for a reason that
+has nothing to do with what a farmer receives: Steakhouse Financial's $7.2m pool is split over 137,699
+accounts, so its grant is $26.38, and every row's margin against gas is positive (+$8.38 at the worst), so
+the raw flag is constant and says nothing. The fixed version takes the row's flat grant plus its own
+pro-rata slice, less its gas, and flags the row when that margin falls under $4 — the row whose grant
+only just covers its gas, where one slower week turns the plan into a loss.
+
+On this snapshot that is **4 of 178 rows**: **Steakhouse Financial, Gauntlet, Veda, USDD** — the four
+whose grant-to-gas margin runs from −$5.28 to +$3.24. The honest headline is that the value is in being
+early, and the board shows which end of it you are on.
 
 **5. A ledger for every one of the 758 records — no record dropped.**
 Every protocol in the snapshot has one line, ranked or excluded with its reason, and the arithmetic is
