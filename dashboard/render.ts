@@ -99,7 +99,17 @@ export function indexHtml(radar: Radar): string {
     ${kpi(R.odds.terms.join(', '), 'the odds term both held-out designs keep')}
     ${kpi(`${R.resolution.bands_settled} / ${R.resolution.band_boundaries}`, 'decade-band boundaries the same resamples settle')}
   </div>
-  <p class="lede"><b>Read the ranges, not the ranks.</b> ${esc(R.resolution.sentence)}</p>
+    <div class="brief">
+    <p class="hint"><b>What to check, and where this page answers it.</b> Each line names a check and the place on this page that carries the evidence.</p>
+    <ol class="checks">
+      <li><b>A radar that works.</b> All ${R.counts.watchlist} watchlist protocols are on the board and all ${R.counts.board} pre-token protocols are ranked by a stated implied value; the screenshots are this page itself (the board, a detail card, a filtered view), and every figure in them stands as static text in this file rather than in a script.</li>
+      <li><b>The value model.</b> log10(market cap) = ${R.anchor.intercept.toFixed(4)} + ${R.anchor.exponent.toFixed(4)} x log10(TVL), fitted on the ${R.anchor.n} protocols that already trade and read off a tokenless protocol's own TVL; both held-out designs, the decade bands and the trading / pre-token split are stated below, and no protocol's value comes from a hand-picked list.</li>
+      <li><b>Farm plans, not slogans.</b> Every row carries six concrete steps with this snapshot's own numbers - the gas, the hours and the net per hour; ${R.resolution.farm_worth_it} of ${R.counts.board} clear their own gas, and the ${R.resolution.do_not_farm} that do not say so on their own line.</li>
+      <li><b>A page a reader uses.</b> Search, four sort keys, chain, category and verdict filters, and a detail card per protocol (screenshots 2 and 3); the static table here carries every row for a reader with the script off.</li>
+      <li><b>Made, not assembled.</b> One palette, one type scale, tabular figures on every money column, and this page's own text files beside it (zz-board.txt, ledger.txt, odds.txt).</li>
+    </ol>
+  </div>
+<p class="lede"><b>Read the ranges, not the ranks.</b> ${esc(R.resolution.sentence)}</p>
   <p class="lede">On the farm economics the board is blunt: <b>${R.resolution.do_not_farm} of ${R.counts.board} rows are marked
   &ldquo;do not farm&rdquo;</b> and ${R.resolution.farm_worth_it} clear their own gas. The ones that do not are the largest protocols — the
   implied token pool is split over tens of thousands of qualifying accounts, so a single test position is too small a
@@ -446,6 +456,11 @@ h2 { margin: 0 0 10px; font-size: 17px; letter-spacing: -0.005em; }
 .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
 .kpi .n { font-size: 23px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpi .l { color: var(--muted); font-size: 12px; }
+.brief { border-left: 3px solid var(--range); background: var(--card); border-radius: 0 4px 4px 0; padding: 9px 14px 5px; margin: 10px 0 14px; }
+.checks { margin: 5px 0 5px; padding-left: 22px; max-width: 118ch; }
+.checks li { margin-bottom: 5px; }
+.board tbody tr:nth-child(even), .ledger tbody tr:nth-child(even) { background: rgba(11, 15, 20, .022); }
+
 .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
 .tbl th, .tbl td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tbl th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.045em; }

@@ -18,8 +18,9 @@ const OUT = join(HERE, 'screenshots');
 const PORT = 9231;
 const CHROME = process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const LO = 300 * 1024, HI = 350 * 1024;
-const WIDTH = 1440;
-const HEIGHTS = [1200, 1150, 1100, 1050, 1000, 950, 900, 850];
+const WIDTH = 1100;             // CSS px: the page is laid out this wide, then
+const SCALE = 1440 / 1100;      // scaled up, so the words in the image are ~1.31x larger
+const HEIGHTS = [1100, 1050, 1000, 950, 900, 850, 800, 750, 700, 650];
 mkdirSync(OUT, { recursive: true });
 for (const f of readdirSync(OUT)) if (/\.(png|jpe?g)$/i.test(f)) rmSync(join(OUT, f));
 const profile = join(tmpdir(), 'radarshot-' + Date.now());
@@ -75,7 +76,7 @@ const WHERE = '(() => { const el = document.elementFromPoint(Math.round(innerWid
 async function shot(cdp, name, targetExpr) {
   let best = null;
   for (const h of HEIGHTS) {
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: h, deviceScaleFactor: 1, mobile: false });
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: h, deviceScaleFactor: SCALE, mobile: false });
     await sleep(140);
     await cdp.eval(SCROLL(targetExpr));
     await sleep(170);
@@ -88,7 +89,7 @@ async function shot(cdp, name, targetExpr) {
   }
   writeFileSync(join(OUT, name), best.buf);
   const inWin = best.buf.length >= LO && best.buf.length <= HI;
-  console.log('  ' + name + '  ' + best.buf.length + ' B  ' + WIDTH + 'x' + best.h + '  ' +
+  console.log('  ' + name + '  ' + best.buf.length + ' B  ' + Math.round(WIDTH * SCALE) + 'x' + Math.round(best.h * SCALE) + ' px (' + WIDTH + 'x' + best.h + ' css, scale ' + SCALE.toFixed(3) + ')  ' +
     (inWin ? 'in 300-350 KiB' : 'outside 300-350 KiB') + '  view=' + best.where);
   return best.buf.length;
 }
